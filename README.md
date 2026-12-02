@@ -63,13 +63,17 @@ uv run uvicorn app.main:app --reload
 
 1. The SQLite database (`DATABASE_PATH`) is **wiped**: all tables are dropped and recreated.
 2. Both files in `DATA_DIR` are read, normalized into the unified schema and stored ([seed_service.py](backend/app/domain/services/seed_service.py)).
-3. A summary and every data issue are logged:
+3. A summary and every data issue are logged.
+4. USD/EUR exchange rates are loaded into memory, from the first day of data up to today ([fx_service.py](backend/app/domain/services/fx_service.py)).
 
 ```
 INFO app.domain.services.seed_service: Seeded 280 rows (google: 140, meta: 140); 2 data issue(s)
 INFO app.domain.services.seed_service: Data issue [google/duplicate_row] results[24]: dropped exact duplicate of campaign 21458730012 on 2026-11-25
 INFO app.domain.services.seed_service: Data issue [meta/summary_row] line 142: dropped 'Total' row with no campaign_id (a totals row, not campaign data)
+INFO app.domain.services.fx_service: FX rates loaded from ECB: 17 days (2026-11-16..2026-12-02)
 ```
+
+Without internet access, the last line is instead a warning that the fixed fallback rate is used.
 
 If a data file is missing, startup stops with an error naming the path. Restarting the server always gives the same 280 rows. With `--reload`, saving a file restarts the server, so the database is re-seeded each time.
 
@@ -101,6 +105,7 @@ All variables live in `backend/.env`; copy [backend/.env.example](backend/.env.e
 | `DATABASE_PATH` | `coretas.db` | SQLite database file |
 | `DATA_DIR` | `../data` | Folder holding the two provided data files |
 | `DEFAULT_CURRENCY` | `EUR` | Currency the dashboard reports in when a request doesn't specify one (`EUR` or `USD`) |
+| `FX_API_URL` | `https://api.frankfurter.dev/v1` | [Frankfurter](https://frankfurter.dev) API: European Central Bank reference rates, no API key |
 | `FX_FALLBACK_USD_EUR` | `0.91` | USD→EUR rate used when the ECB rates can't be fetched at startup |
 | `SIMULATE_FAILURE` | `none` | Simulate a failed campaign creation: `none`, `google`, `meta` or `both` |
 | `LOG_LEVEL` | `INFO` | Python logging level |
@@ -144,6 +149,13 @@ The primary key `(platform, campaign_id, date)` makes a duplicate day for the sa
 - **Meta clicks are `inline_link_clicks`, not `clicks`.** Meta's `clicks` counts every interaction with the ad: likes, comments, shares, profile clicks and expanding the text. Link clicks (clicks that lead to the advertiser's destination) are the comparable metric to Google's clicks. Using all clicks would roughly double Meta's CTR (1.83% vs 0.95% over the last 7 days of data) and make the platform comparison misleading.
 - **CTR is calculated by us, never taken from the source.** CTR = clicks / impressions, stored as a ratio (`0.0204` = 2.04%), and 0 when impressions are 0. Meta's own `ctr` column is ignored: it is a percentage and based on all clicks. Aggregated CTR (per campaign, totals row) is always total clicks / total impressions, never an average of daily CTRs.
 - **Bad source rows are skipped and reported, not fatal.** A record that can't be normalized (unknown campaign type or status, unparsable number or date, money with more precision than cents) is dropped and recorded as a data issue with its location, so one bad row doesn't stop the whole load.
+- **Real exchange rates, no API key, held in memory.** USD campaigns keep their own currency in the database. Conversion uses the European Central Bank's daily reference rates from the free [Frankfurter](https://frankfurter.dev) API.
+  - **When rates are loaded:** once at startup, for every day from the first day of data up to today, into an in-memory dictionary ([fx_service.py](backend/app/domain/services/fx_service.py)). Requests never call the API.
+  - **Per-day conversion:** each day's amount is converted at **that day's** rate before summing, not at today's rate.
+  - **Weekends and holidays:** the ECB doesn't publish on these days, so they use the previous working day's rate (the standard convention).
+  - **Rounding:** a conversion rounds once, to whole cents (half up), so money stays an integer.
+  - **Offline:** if the rates can't be fetched at startup, the app still starts. It uses the fixed `FX_FALLBACK_USD_EUR` for every day and logs a warning saying so.
+  - **HTTP lives in its own layer:** [frankfurter_client.py](backend/app/integrations/frankfurter_client.py) in `integrations/`. Tests replace it with a fake and never reach the internet.
 - *Planned, documented as they land:*
   - **Dashboard default range:** the last 7 days up to today.
   - **Currency:** selected per request.

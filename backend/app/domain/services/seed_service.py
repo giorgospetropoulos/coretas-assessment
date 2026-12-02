@@ -5,6 +5,7 @@ import json
 import logging
 from collections import Counter
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +30,8 @@ class SeedError(RuntimeError):
 class SeedReport:
     rows_by_platform: dict[str, int]
     issues: list[DataIssue]
+    first_date: date | None  # None when no rows were loaded
+    last_date: date | None
 
     @property
     def total_rows(self) -> int:
@@ -43,9 +46,12 @@ def seed(data_dir: Path, repository: MetricsRepository) -> SeedReport:
     rows = google.rows + meta.rows
     repository.add_all(rows)
 
+    dates = [row.date for row in rows]
     report = SeedReport(
         rows_by_platform=dict(Counter(row.platform for row in rows)),
         issues=google.issues + meta.issues,
+        first_date=min(dates, default=None),
+        last_date=max(dates, default=None),
     )
     _log(report)
     return report

@@ -5,6 +5,7 @@ Relative paths in `.env` are resolved from the `backend/` folder, not from the f
 the command is started in.
 """
 
+from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -28,7 +29,8 @@ class Settings(BaseSettings):
     database_path: Path
     data_dir: Path
     default_currency: Currency
-    fx_fallback_usd_eur: float
+    fx_api_url: str
+    fx_fallback_usd_eur: Decimal
     simulate_failure: FailureTarget
     log_level: str
 
