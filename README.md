@@ -180,6 +180,25 @@ The primary key `(platform, campaign_id, date)` makes a duplicate day for the sa
 
 Empty count cells in the Meta CSV mean 0. A reported value of 0 stays 0; only a missing value becomes `null`.
 
+## How the dashboard numbers are calculated
+
+[app/domain/services/reporting_service.py](backend/app/domain/services/reporting_service.py) builds the dashboard report for a date range and a currency:
+
+- **Every campaign is listed.** A campaign with no data in the selected range (for example one just created in the app) appears with zero metrics.
+- **Name, type and status are the campaign's current values**, taken from its latest day. A renamed campaign shows its new name, and a paused campaign shows `paused`.
+- **Metrics are summed over the selected range**, both dates included.
+- **Currency is converted per day.** Each day's spend and conversion value are converted at that day's ECB rate into the report currency, then summed.
+- **CTR = total clicks / total impressions**, for each campaign and for the totals row. It is never an average of daily CTRs.
+- **Conversion value is `null` when no day in the range reports a value**, as with Meta leads campaigns. The dashboard then shows conversions instead.
+- **Totals row:** spend, impressions and clicks are summed over the campaigns shown, with CTR recomputed. The value column sums **only reported conversion values (money)**; conversions of campaigns without a value aren't added to it, because a lead count can't be added to an amount of money.
+
+**Where the work happens:** the date range is filtered in SQL ([metrics_repository.py](backend/app/repositories/metrics_repository.py)). A second query returns each campaign's latest row, for its current name and status. The sums are done in Python, because each row has to be converted at its own day's rate and the rates live in memory.
+
+[tests/test_reporting_real_data.py](backend/tests/test_reporting_real_data.py) checks the report for 2026‑11‑23…29 against totals computed directly from the source files:
+- Google spend 3,524.31 EUR
+- Meta EUR account spend 5,572.56 EUR
+- Meta USD account spend 1,185.50 USD
+
 ## Data problems found
 
 Found by profiling both files before writing code. Every dropped row is logged as a data issue with its location in the file.
