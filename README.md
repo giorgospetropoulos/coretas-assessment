@@ -85,12 +85,35 @@ All variables live in `backend/.env`; copy [backend/.env.example](backend/.env.e
 | `SIMULATE_FAILURE` | `none` | Simulate a failed campaign creation: `none`, `google`, `meta` or `both` |
 | `LOG_LEVEL` | `INFO` | Python logging level |
 
+## Database
+
+SQLite, with a single table `campaign_daily_metrics`. Each row is one campaign on one day, with exactly the fields of the unified schema.
+
+| Column | Type | Notes |
+|---|---|---|
+| `platform` | text, **PK** | `google` or `meta` |
+| `campaign_id` | text, **PK** | Platform campaign ID (mock ID for campaigns created in the app) |
+| `date` | date, **PK** | |
+| `campaign_name` | text | Stored per day, so renames are preserved |
+| `campaign_type` | text | `pmax`, `search`, `sales` or `leads` |
+| `status` | text | `active`, `paused`, `created` or `failed`; stored per day |
+| `spend` | integer | **Cents**, in the campaign's own currency |
+| `impressions` | integer | |
+| `clicks` | integer | |
+| `ctr` | real | Ratio (`0.0204` = 2.04%), computed as clicks / impressions |
+| `conversions` | real | Can be fractional (Google) |
+| `conversion_value` | integer, nullable | **Cents**; `NULL` when the platform doesn't report a value |
+| `currency` | text | `EUR` or `USD` |
+
+The primary key `(platform, campaign_id, date)` makes a duplicate day for the same campaign impossible.
+
 ## Decisions and trade-offs
 
 - **Layered backend (http / domain / repositories / integrations).** Each layer has one job, so the business logic is plain Python that can be tested without a database or server, and most changes touch a single module.
 - **Money is always an integer (cents).** `spend` and `conversion_value` are stored and computed as integer minor units: 36.60 EUR is stored as `3660`.
   - **Why:** floats are binary approximations (`0.1 + 0.2 == 0.30000000000000004`). Summing hundreds of rows, and multiplying by exchange rates, makes those errors grow into totals that are off by a cent. Integer sums are exact.
-  - **Where rounding happens:** source values are parsed through `Decimal`, never float arithmetic, so the conversion is exact. Every provided amount has at most 2 decimals, and Google's `costMicros` is always a multiple of 10,000. Currency conversion rounds once per day.
+  - **Where it lives:** [app/domain/money.py](backend/app/domain/money.py) holds the only conversions: `to_cents`, `micros_to_cents` and `cents_to_decimal`.
+  - **Where rounding happens:** source values are parsed through `Decimal`, never float arithmetic, so the conversion is exact. A value with more precision than cents is rejected rather than silently rounded. Every provided amount has at most 2 decimals, and Google's `costMicros` is always a multiple of 10,000. Currency conversion rounds once per day.
   - **Where decimals come back:** the brief defines spend as a decimal amount, so the API turns cents back into decimal amounts at the HTTP boundary. The field names stay exactly as in the unified schema; only the internal unit differs.
   - `ctr` (a ratio) and `conversions` (Google reports fractional conversions such as `3.42`) are not money and stay as floats.
 - **The database is wiped and re-seeded on every startup.** The source files are the single source of truth, and every run starts from a known state. The trade-off is that campaigns created through the app don't survive a restart.
