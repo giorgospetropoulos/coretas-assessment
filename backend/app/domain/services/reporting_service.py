@@ -1,8 +1,9 @@
 """Dashboard report: one summary per campaign over a date range, plus a totals row.
 
-Pure logic. The caller provides each campaign's latest row (current name, type, status and
-currency) and the daily rows inside the range. Money stays in integer cents, converted per
-day into the report currency.
+`build_campaign_report` is pure logic: it gets each campaign's latest row (current name,
+type, status and currency) and the daily rows inside the range. `load_campaign_report`
+fetches those rows from the repository and builds the report. Money stays in integer cents,
+converted per day into the report currency.
 """
 
 from collections import defaultdict
@@ -13,6 +14,7 @@ from datetime import date, timedelta
 from app.domain.models import CampaignStatus, CampaignType, Platform, UnifiedRow
 from app.domain.services.fx_service import FxService, FxSource
 from app.domain.services.normalization import compute_ctr
+from app.repositories.metrics_repository import MetricsRepository
 
 DEFAULT_RANGE_DAYS = 7
 
@@ -58,6 +60,28 @@ class CampaignReport:
 def default_date_range(today: date) -> tuple[date, date]:
     """The last 7 days, today included."""
     return today - timedelta(days=DEFAULT_RANGE_DAYS - 1), today
+
+
+def load_campaign_report(
+    repository: MetricsRepository,
+    start: date,
+    end: date,
+    currency: str,
+    fx: FxService,
+    platform: Platform | None = None,
+    campaign_type: CampaignType | None = None,
+) -> CampaignReport:
+    """Fetch the rows for [start, end] and build the report (used by the dashboard and insights)."""
+    return build_campaign_report(
+        latest_rows=repository.fetch_latest_per_campaign(),
+        rows_in_range=repository.fetch_rows_between(start, end),
+        start=start,
+        end=end,
+        currency=currency,
+        fx=fx,
+        platform=platform,
+        campaign_type=campaign_type,
+    )
 
 
 def build_campaign_report(

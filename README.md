@@ -241,6 +241,47 @@ The example is shortened to one of the 20 campaigns.
 - **`fx_source`** is `ecb`, or `fallback` when the fixed rate from `.env` was used.
 - **Errors:** an invalid date, currency, platform or campaign type, or `start` after `end`, returns `422` with a message explaining the problem.
 
+### `GET /api/insights`
+
+Problems found in the same report the dashboard shows, each with a suggested action (see [Performance insights](#performance-insights)).
+
+It takes the **same `start`, `end` and `currency` parameters, with the same defaults and validation**, as `GET /api/campaigns`; both endpoints share one implementation of these parameters. There is no platform or type filter, because every rule compares a campaign with its whole platform.
+
+```
+GET /api/insights?start=2026-11-23&end=2026-11-29
+```
+
+```json
+{
+  "start": "2026-11-23",
+  "end": "2026-11-29",
+  "currency": "EUR",
+  "fx_source": "ecb",
+  "insights": [
+    {
+      "rule": "low_ctr",
+      "platform": "meta",
+      "campaign_id": "120214857360010474",
+      "campaign_name": "Sales | Fitness Apparel | Broad",
+      "issue": "Low CTR on Meta",
+      "suggestion": "Refresh the creative or narrow the targeting of 'Sales | Fitness Apparel | Broad'",
+      "reason": "CTR 0.30% vs Meta average 0.98% over 2026-11-23..2026-11-29 (221,316 impressions)"
+    },
+    {
+      "rule": "low_value",
+      "platform": "google",
+      "campaign_id": "21458730015",
+      "campaign_name": "PMax | Kids Sportswear",
+      "issue": "Low return on Google",
+      "suggestion": "Reduce the budget of 'PMax | Kids Sportswear' or pause it",
+      "reason": "Returns 3.27 EUR per EUR vs Google average 6.76 over 2026-11-23..2026-11-29 (spend 127.07 EUR)"
+    }
+  ]
+}
+```
+
+The example is shortened to two of the five insights for this range. A range without data returns an empty `insights` list.
+
 ## How the dashboard numbers are calculated
 
 [app/domain/services/reporting_service.py](backend/app/domain/services/reporting_service.py) builds the dashboard report for a date range and a currency:

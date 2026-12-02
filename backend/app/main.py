@@ -10,7 +10,7 @@ from fastapi import FastAPI
 from app.config import get_settings
 from app.domain.services.fx_service import RateSource, load_fx_service
 from app.domain.services.seed_service import seed
-from app.http.routes import campaigns, health
+from app.http.routes import campaigns, health, insights
 from app.integrations.frankfurter_client import FrankfurterClient
 from app.repositories.db import create_db_engine, create_session_factory, reset_database
 from app.repositories.metrics_repository import MetricsRepository
@@ -57,6 +57,7 @@ def create_app(rate_source: RateSource | None = None) -> FastAPI:
     app.state.rate_source = rate_source or FrankfurterClient(settings.fx_api_url)
     app.include_router(health.router)
     app.include_router(campaigns.router)
+    app.include_router(insights.router)
     return app
 
 
