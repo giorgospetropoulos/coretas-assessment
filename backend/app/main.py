@@ -7,13 +7,28 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.config import get_settings
+from app.domain.services.seed_service import seed
 from app.http.routes import health
+from app.repositories.db import create_db_engine, create_session_factory, reset_database
+from app.repositories.metrics_repository import MetricsRepository
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    # Startup work (reset DB, seed data files, load FX rates) is added here in later steps.
-    yield
+    """Startup: wipe the database and load the data files. Shutdown: close connections."""
+    settings = get_settings()
+    engine = create_db_engine(settings.database_url)
+    reset_database(engine)
+    session_factory = create_session_factory(engine)
+    with session_factory() as session:
+        seed(settings.data_dir, MetricsRepository(session))
+
+    app.state.engine = engine
+    app.state.session_factory = session_factory
+    try:
+        yield
+    finally:
+        engine.dispose()
 
 
 def create_app() -> FastAPI:

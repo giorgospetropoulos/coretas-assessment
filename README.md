@@ -59,6 +59,20 @@ uv run uvicorn app.main:app --reload
 - Health check: http://localhost:8000/api/health → `{"status": "ok"}`
 - Interactive API docs: http://localhost:8000/docs
 
+### What happens on startup
+
+1. The SQLite database (`DATABASE_PATH`) is **wiped**: all tables are dropped and recreated.
+2. Both files in `DATA_DIR` are read, normalized into the unified schema and stored ([seed_service.py](backend/app/domain/services/seed_service.py)).
+3. A summary and every data issue are logged:
+
+```
+INFO app.domain.services.seed_service: Seeded 280 rows (google: 140, meta: 140); 2 data issue(s)
+INFO app.domain.services.seed_service: Data issue [google/duplicate_row] results[24]: dropped exact duplicate of campaign 21458730012 on 2026-11-25
+INFO app.domain.services.seed_service: Data issue [meta/summary_row] line 142: dropped 'Total' row with no campaign_id (a totals row, not campaign data)
+```
+
+If a data file is missing, startup stops with an error naming the path. Restarting the server always gives the same 280 rows. With `--reload`, saving a file restarts the server, so the database is re-seeded each time.
+
 ## Tests and lint
 
 From `backend/`:
@@ -71,6 +85,12 @@ uv run ruff format .     # format
 ```
 
 Tests don't need `.env` or a running server. [tests/conftest.py](backend/tests/conftest.py) sets its own configuration and uses a temporary database, so a test run never touches your local `coretas.db`.
+
+The seed tests ([tests/test_seed.py](backend/tests/test_seed.py)) load the **real data files** and check the result against the source:
+- 140 rows per platform
+- exactly the two expected data issues
+- Meta spend equal to the CSV's own Total row (14,120.19)
+- spot checks on the paused campaign, a leads campaign and the USD campaigns
 
 ## Environment variables
 
