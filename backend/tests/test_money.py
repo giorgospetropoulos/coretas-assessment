@@ -2,7 +2,13 @@ from decimal import Decimal
 
 import pytest
 
-from app.domain.money import MoneyError, cents_to_decimal, micros_to_cents, to_cents
+from app.domain.money import (
+    MoneyError,
+    cents_to_decimal,
+    cents_to_micros,
+    micros_to_cents,
+    to_cents,
+)
 
 
 @pytest.mark.parametrize(
@@ -51,3 +57,8 @@ def test_sum_of_cents_is_exact_where_float_sum_is_not():
     amounts = ["0.10", "0.20"] * 500
     assert sum(to_cents(a) for a in amounts) == 15000
     assert sum(float(a) for a in amounts) != 150.0
+
+
+def test_cents_to_micros_is_the_inverse_of_micros_to_cents():
+    assert cents_to_micros(6000) == 60_000_000
+    assert micros_to_cents(str(cents_to_micros(3660))) == 3660

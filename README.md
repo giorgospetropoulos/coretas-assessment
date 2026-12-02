@@ -436,6 +436,33 @@ The split is computed in cents (Google's share rounded half up, Meta gets the re
 
 Errors name the field, e.g. `creative.headlines.2: String should have at most 30 characters`.
 
+## Platform mapping
+
+One mapper per platform turns the platform-agnostic plan into the request body that platform's API expects: [google_mapper.py](backend/app/domain/services/mapping/google_mapper.py) (`map_to_google(plan)`) and [meta_mapper.py](backend/app/domain/services/mapping/meta_mapper.py) (`map_to_meta(plan)`). They are pure functions returning plain JSON-ready dicts, so they are tested without any API. Both create campaigns as **`PAUSED`**, the usual practice for campaigns created through an API, so someone can review them before they spend.
+
+| Plan field | Google Ads (Performance Max) | Meta (Marketing API) |
+|---|---|---|
+| `budget_split` | Campaign budget `amountMicros` = Google's share in **micros** (60.00 → `"60000000"`) | Ad set `daily_budget` = Meta's share in **cents** (40.00 → `4000`) |
+| `objective` | Bidding: `maximizeConversionValue` (sales) or `maximizeConversions` (leads, which have no value to maximize) | Campaign objective `OUTCOME_SALES` / `OUTCOME_LEADS`; ad set optimizes for purchases on the pixel (sales) or lead generation (leads) |
+| `geo` | Campaign location criterion with Google's location ID (GR → `geoTargetConstants/2300`) | Ad set `targeting.geo_locations.countries` |
+| `creative.headlines` | One text asset per headline, linked to the asset group as `HEADLINE` | First headline as the ad's headline |
+| `creative.descriptions` | One text asset per description, linked as `DESCRIPTION` | First description as the ad's description |
+| `creative.primary_text` | — (PMax has no primary text) | The ad's primary text (`message`) |
+| `keywords` | Asset group **search themes** (PMax has no keyword list; search themes are its keyword signals) | — (broad targeting) |
+| Targeting | Performance Max finds the audience itself | **Broad:** country plus ages 18–65, no interests |
+| Landing page | Asset group `finalUrls`: placeholder `https://example.com` | Link `https://example.com` and a placeholder image; call to action `SHOP_NOW` (sales) or `SIGN_UP` with a lead form (leads) |
+
+**Google** is one batch `mutate` request (budget, campaign, location, one asset group, text assets and search themes). The operations reference each other through temporary resource names (`campaigns/-2`, …), as the Google Ads API allows within one batch.
+
+**Meta** is three objects created in order (campaign → ad set → ad), each referencing the previous one by the ID Meta returns.
+
+**Placeholders:** the account IDs, Meta page, pixel and lead form IDs, the URL and the image are constants at the top of each mapper. A real integration would take them from the connected ad accounts.
+
+**What a real integration would add:**
+- **Google:** a Performance Max asset group also needs images, a logo, a long headline and a business name before it can serve.
+- **Meta:** the image must be uploaded first (its hash is used instead of a URL).
+- **Both:** OAuth, error handling for each API's validation errors, and retries.
+
 ## Data problems found
 
 Found by profiling both files before writing code. Every dropped row is logged as a data issue with its location in the file.

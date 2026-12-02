@@ -39,6 +39,11 @@ def micros_to_cents(micros: str | int) -> int:
     return amount // MICROS_PER_CENT
 
 
+def cents_to_micros(cents: int) -> int:
+    """Cents (6000) -> Google Ads micros (60,000,000 = 60.00)."""
+    return cents * MICROS_PER_CENT
+
+
 def cents_to_decimal(cents: int) -> Decimal:
     """Cents (18365) -> decimal amount (Decimal("183.65")), for API output."""
     return (Decimal(cents) / 100).quantize(CENT)

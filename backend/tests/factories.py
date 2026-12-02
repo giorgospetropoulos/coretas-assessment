@@ -3,6 +3,8 @@
 from datetime import date
 
 from app.domain.models import UnifiedRow
+from app.domain.plan import MediaPlan, parse_plan_input
+from app.domain.services.planning_service import generate_plan
 from app.domain.services.reporting_service import CampaignReport, CampaignSummary, ReportTotals
 
 
@@ -61,3 +63,14 @@ def campaign_report(
         campaigns=campaigns,
         totals=ReportTotals(0, 0, 0, 0.0, 0, currency),
     )
+
+
+def media_plan(**overrides) -> MediaPlan:
+    """A generated (valid) media plan; overrides are planner inputs."""
+    data = {
+        "objective": "sales",
+        "daily_budget": 10000,
+        "product_categories": ["running shoes", "sports bags"],
+    }
+    data.update(overrides)
+    return generate_plan(parse_plan_input(data))
