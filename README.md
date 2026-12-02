@@ -15,6 +15,13 @@ coretas-assessment/
 ├── data/                         # provided source files, committed unchanged
 │   ├── google_ads_campaigns.json
 │   └── meta_ads_insights.csv
+├── frontend/                     # React + TypeScript (Vite), antd, TanStack Query
+│   ├── package.json              # scripts: dev, build, lint, test
+│   ├── vite.config.ts            # dev server (proxies /api to the backend) + Vitest config
+│   └── src/
+│       ├── main.tsx              # providers: TanStack Query, antd theme
+│       ├── App.tsx               # page layout
+│       └── test/setup.ts         # test setup (jest-dom matchers, browser API stubs)
 └── backend/
     ├── pyproject.toml            # dependencies + pytest/ruff config (managed by uv)
     ├── uv.lock                   # exact locked versions
@@ -42,19 +49,31 @@ The backend is split into layers. Dependencies only point downwards: `http → d
 
 ## Setup and run
 
-Requirements: **Python 3.11+** and [uv](https://docs.astral.sh/uv/getting-started/installation/). uv can also install Python 3.11 itself if it's missing.
+Requirements:
+- **Python 3.11+** and [uv](https://docs.astral.sh/uv/getting-started/installation/). uv can also install Python 3.11 itself if it's missing.
+- **Node.js 26 LTS** with npm. `frontend/.nvmrc` pins it, so with [nvm](https://github.com/nvm-sh/nvm): `cd frontend && nvm use`.
+
+Run the backend and the frontend in two terminals.
+
+**Terminal 1: backend API** (http://localhost:8000)
 
 ```bash
-# 1. Install backend dependencies (creates backend/.venv)
 cd backend
-uv sync
-
-# 2. Create your local config (required: there are no defaults in code)
-cp .env.example .env          # Windows (cmd): copy .env.example .env
-
-# 3. Run the API
+uv sync                       # install dependencies (creates backend/.venv)
+cp .env.example .env          # local config, required: there are no defaults in code
+                              # Windows (cmd): copy .env.example .env
 uv run uvicorn app.main:app --reload
 ```
+
+**Terminal 2: frontend** (http://localhost:5173)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open **http://localhost:5173**. The frontend's dev server forwards every `/api/...` request to the backend on port 8000, so the backend must be running.
 
 - Health check: http://localhost:8000/api/health → `{"status": "ok"}`
 - Interactive API docs: http://localhost:8000/docs
@@ -79,7 +98,7 @@ If a data file is missing, startup stops with an error naming the path. Restarti
 
 ## Tests and lint
 
-From `backend/`:
+**Backend**, from `backend/`:
 
 ```bash
 uv run pytest            # all tests
@@ -87,6 +106,17 @@ uv run pytest -v         # list each test
 uv run ruff check .      # lint
 uv run ruff format .     # format
 ```
+
+**Frontend**, from `frontend/`:
+
+```bash
+npm test                 # all tests (Vitest + React Testing Library, jsdom)
+npm run test:watch       # re-run on change
+npm run lint             # lint (oxlint)
+npm run build            # type check + production build
+```
+
+Frontend tests don't need the backend: API calls are mocked.
 
 Tests don't need `.env` or a running server. [tests/conftest.py](backend/tests/conftest.py) sets its own configuration and uses a temporary database, so a test run never touches your local `coretas.db`.
 

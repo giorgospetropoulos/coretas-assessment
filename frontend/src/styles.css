@@ -1,0 +1,26 @@
+/* Page layout only; components are styled by antd. */
+body {
+  margin: 0;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 24px;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.app-title.ant-typography {
+  margin: 0;
+}
+
+.app-content {
+  padding: 24px;
+}
