@@ -1,6 +1,8 @@
 import { PlusOutlined } from '@ant-design/icons'
 import { Button, Layout, Typography } from 'antd'
 
+import Dashboard from './components/Dashboard'
+
 const { Header, Content } = Layout
 
 export default function App() {
@@ -14,7 +16,9 @@ export default function App() {
           Create Campaigns
         </Button>
       </Header>
-      <Content className="app-content" />
+      <Content className="app-content">
+        <Dashboard />
+      </Content>
     </Layout>
   )
 }

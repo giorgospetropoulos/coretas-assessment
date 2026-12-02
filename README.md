@@ -426,13 +426,31 @@ frontend/src/
 ├── lib/
 │   ├── format.ts       # money (€1,439.65), CTR (1.63%), counts (221,316), conversions
 │   └── budget.ts       # Google/Meta budget split, mirrored from the backend
-└── components/         # the dashboard and the Create Campaigns flow
+├── hooks/
+│   └── useDashboard.ts # TanStack Query hooks: useCampaigns(filters), useInsights(range)
+├── components/
+│   ├── types/          # component prop types, one file each
+│   ├── Dashboard.tsx   # filters + insights panel + campaign table
+│   ├── DashboardFilters.tsx
+│   ├── CampaignTable.tsx
+│   └── InsightsPanel.tsx
+└── test/               # test setup, render helper, data builders
 ```
 
 - **Types mirror the API.** The request and response types in [api/types/](frontend/src/api/types/) match the backend's schemas one-to-one, e.g. `Campaign.conversion_value: number | null`, where `null` means not reported. Each type has its own file, and `index.ts` re-exports them.
 - **One error shape.** The backend reports problems in two shapes: plan rules as `{field, message}`, and FastAPI's own request validation as `{loc, msg}`. [client.ts](frontend/src/api/client.ts) turns both, plus plain messages and an unreachable server, into an `ApiError` with a list of `{field, message}`. The UI can therefore show each error next to its field (e.g. `creative.headlines.0`) without caring where it came from.
 - **Empty filters aren't sent**, so the backend's defaults apply (e.g. the default date range).
 - **The budget split is mirrored in cents.** In the Create Campaigns modal, the Google/Meta amounts update live as the share slider moves. [budget.ts](frontend/src/lib/budget.ts) computes them exactly like the backend: integer cents, Google rounded half up, Meta gets the rest, so 99.99 at 60% → 59.99 + 40.00. Its tests use the same cases as the backend's. The backend still validates the plan again when campaigns are created.
+
+### Dashboard
+
+- **Filters are sent to the backend.** The date range, currency, platform and campaign type become query parameters of `GET /api/campaigns`, so the backend filters, converts the currency per day, and computes the totals for exactly the campaigns shown. With nothing selected, the backend's defaults apply (the last 7 days up to today, `DEFAULT_CURRENCY`), and the filters show the range and currency it used. Clearing the date range goes back to the default.
+- **Results are cached per filter combination** (TanStack Query, with the filters in the query key). Going back to an earlier combination is instant. While a new combination loads, the previous table stays on screen instead of flashing empty.
+- **Sorting happens in the browser, on every column.** It only reorders rows, so the totals don't change. In the Conversion Value column, campaigns with a value are sorted by it, and those without one (Meta leads) always come last in either direction.
+- **Conversion Value column:** the money value when the campaign reports one, otherwise "N conversions" (the brief's rule).
+- **Totals row:** taken from the backend's `totals`: spend, impressions, clicks, CTR (total clicks / total impressions) and the sum of reported values. A tooltip on the value total explains that conversions of campaigns without a value aren't included.
+- **Insights:** a collapsible panel above the table (open by default) lists each insight with its suggestion and reason. Flagged campaigns get a ⚠ marker in the table, whose tooltip names the issues. Insights use the same date range and currency as the table, but always cover all campaigns, whatever platform or type is selected.
+- **Exchange rate notice:** if the backend couldn't load live ECB rates and used its fixed fallback rate, a "fixed FX rate" tag appears next to the table's title.
 
 ## How the dashboard numbers are calculated
 
