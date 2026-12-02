@@ -121,15 +121,36 @@ The primary key `(platform, campaign_id, date)` makes a duplicate day for the sa
 - **SQLAlchemy 2.0 ORM** for the database layer: typed models and queries, with the table defined once in Python. Repositories return plain dataclasses, so the domain never depends on the ORM.
 - **uv** for dependency management. One `uv sync` gives the exact locked environment from `uv.lock`.
 - **`httpx2` for the test client** (dev only). The installed Starlette version deprecates its `httpx` fallback for `TestClient` and recommends `httpx2`. The app itself uses `httpx` for outgoing calls.
+- **Meta clicks are `inline_link_clicks`, not `clicks`.** Meta's `clicks` counts every interaction with the ad: likes, comments, shares, profile clicks and expanding the text. Link clicks (clicks that lead to the advertiser's destination) are the comparable metric to Google's clicks. Using all clicks would roughly double Meta's CTR (1.83% vs 0.95% over the last 7 days of data) and make the platform comparison misleading.
+- **CTR is calculated by us, never taken from the source.** CTR = clicks / impressions, stored as a ratio (`0.0204` = 2.04%), and 0 when impressions are 0. Meta's own `ctr` column is ignored: it is a percentage and based on all clicks. Aggregated CTR (per campaign, totals row) is always total clicks / total impressions, never an average of daily CTRs.
+- **Bad source rows are skipped and reported, not fatal.** A record that can't be normalized (unknown campaign type or status, unparsable number or date, money with more precision than cents) is dropped and recorded as a data issue with its location, so one bad row doesn't stop the whole load.
 - *Planned, documented as they land:*
-  - **Meta clicks:** use `inline_link_clicks`.
-  - **CTR:** computed by us.
   - **Dashboard default range:** the last 7 days up to today.
   - **Currency:** selected per request.
 
+## How source data is normalized
+
+[app/domain/services/normalization.py](backend/app/domain/services/normalization.py) turns each source record into one unified row. It's pure logic: no files or database.
+
+| Unified field | Google Ads (JSON) | Meta Ads (CSV) |
+|---|---|---|
+| `campaign_id`, `campaign_name` | `campaign.id`, `campaign.name` | `campaign_id`, `campaign_name` |
+| `campaign_type` | `PERFORMANCE_MAX` → `pmax`, `SEARCH` → `search` | `OUTCOME_SALES` → `sales`, `OUTCOME_LEADS` → `leads` |
+| `status` | `ENABLED` → `active`, `PAUSED` → `paused` | `ACTIVE` → `active`, `PAUSED` → `paused` |
+| `date` | `segments.date` | `date_start` (must equal `date_stop`) |
+| `spend` (cents) | `costMicros` ÷ 10,000 | `spend` × 100 |
+| `impressions` | `impressions` (string → int) | `impressions` |
+| `clicks` | `clicks` (string → int) | `inline_link_clicks` |
+| `ctr` | clicks / impressions | clicks / impressions |
+| `conversions` | `conversions` | sales: `actions:offsite_conversion.fb_pixel_purchase`; leads: `actions:lead` |
+| `conversion_value` (cents) | `conversionsValue`; `null` only if missing | sales: `action_values:offsite_conversion.fb_pixel_purchase` (`null` if empty); leads: `null` |
+| `currency` | `customer.currencyCode` | `account_currency` |
+
+Empty count cells in the Meta CSV mean 0. A reported value of 0 stays 0; only a missing value becomes `null`.
+
 ## Data problems found
 
-Found by profiling both files before writing code.
+Found by profiling both files before writing code. Every dropped row is logged as a data issue with its location in the file.
 
 | # | Problem | Handling |
 |---|---|---|
