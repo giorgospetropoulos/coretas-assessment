@@ -425,15 +425,23 @@ frontend/src/
 │   └── endpoints.ts    # one function per endpoint: getCampaigns, getInsights, createPlan, createCampaigns
 ├── lib/
 │   ├── format.ts       # money (€1,439.65), CTR (1.63%), counts (221,316), conversions
-│   └── budget.ts       # Google/Meta budget split, mirrored from the backend
+│   ├── budget.ts       # Google/Meta budget split, mirrored from the backend
+│   ├── countries.ts    # countries a plan can target (the backend's supported list)
+│   └── formErrors.ts   # API errors -> antd form field errors
 ├── hooks/
-│   └── useDashboard.ts # TanStack Query hooks: useCampaigns(filters), useInsights(range)
+│   ├── useDashboard.ts       # queries: useCampaigns(filters), useInsights(range)
+│   └── useCreateCampaigns.ts # mutations: useGeneratePlan, useCreateCampaigns
 ├── components/
 │   ├── types/          # component prop types, one file each
 │   ├── Dashboard.tsx   # filters + insights panel + campaign table
 │   ├── DashboardFilters.tsx
 │   ├── CampaignTable.tsx
-│   └── InsightsPanel.tsx
+│   ├── InsightsPanel.tsx
+│   └── create/         # Create Campaigns modal: inputs -> preview -> result
+│       ├── CreateCampaignsModal.tsx
+│       ├── PlanInputForm.tsx
+│       ├── PlanPreviewForm.tsx
+│       └── CreationResult.tsx
 └── test/               # test setup, render helper, data builders
 ```
 
@@ -451,6 +459,27 @@ frontend/src/
 - **Totals row:** taken from the backend's `totals`: spend, impressions, clicks, CTR (total clicks / total impressions) and the sum of reported values. A tooltip on the value total explains that conversions of campaigns without a value aren't included.
 - **Insights:** a collapsible panel above the table (open by default) lists each insight with its suggestion and reason. Flagged campaigns get a ⚠ marker in the table, whose tooltip names the issues. Insights use the same date range and currency as the table, but always cover all campaigns, whatever platform or type is selected.
 - **Exchange rate notice:** if the backend couldn't load live ECB rates and used its fixed fallback rate, a "fixed FX rate" tag appears next to the table's title.
+
+### Create Campaigns
+
+"+ Create Campaigns" opens a modal with three steps:
+
+1. **Inputs.**
+   - Objective (Sales / Leads), daily budget in EUR, product categories (type and press Enter, or separate with commas), and country (default Greece).
+   - **Budget split:** a slider sets Google's share (1–99%), and the Google and Meta amounts per day update live. It starts at the objective's default (Sales 60/40, Leads 50/50) and follows the objective until the user moves it.
+   - **"Generate plan"** calls `POST /api/plans`.
+2. **Preview: every field of the plan can be edited.**
+   - Objective, daily budget, the split (slider), countries, categories, keywords.
+   - **Headlines:** 3–5, with add and remove buttons, each with a live character counter and limited to 30 characters.
+   - **Descriptions:** exactly 2, with counters, limited to 90 characters.
+   - Meta's primary text.
+   - **"Create All"** calls `POST /api/campaigns` with the edited plan.
+   - "Back" returns to the inputs with the values kept.
+3. **Result:** each platform's status (`created` / `failed`), campaign ID and name, any error, and the full request body that was built for that platform. The dashboard refreshes automatically (campaigns and insights), so the new campaigns appear with their status and zero metrics.
+
+**Validation errors appear on their field.** If the backend rejects the inputs or an edited plan (422), each error is shown under the field it is about, e.g. an unsupported country, or the third headline. Errors about the plan as a whole appear above the form. The inputs are kept, so the user can correct them and try again.
+
+**Demo: simulate a failure.** The preview has a "Simulate a failure" choice (Google, Meta, Both). It's sent as `?simulate_failure=`, so a failure can be shown live without restarting the server. "Off" leaves it to the server's `SIMULATE_FAILURE` setting.
 
 ## How the dashboard numbers are calculated
 

@@ -24,3 +24,11 @@ body {
 .app-content {
   padding: 24px;
 }
+
+.request-body {
+  max-height: 320px;
+  margin: 0;
+  overflow: auto;
+  font-size: 12px;
+  white-space: pre;
+}
