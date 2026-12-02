@@ -343,6 +343,43 @@ The brief's second example rule says: *one platform takes most of the spend but 
 
 The low-value rule points at the campaigns that actually cause the problem, comparing like with like.
 
+## Media plan
+
+"+ Create Campaigns" turns a few inputs into a **platform-agnostic media plan** ([plan.py](backend/app/domain/plan.py), [planning_service.py](backend/app/domain/services/planning_service.py)). The plan is shown in a preview before anything is created.
+
+**Inputs**
+
+| Input | Rules |
+|---|---|
+| Objective | `sales` or `leads` |
+| Daily budget | EUR, more than 0, at most 2 decimals |
+| Product categories | 1–10, duplicates (ignoring case) removed |
+| Country | Optional, default `GR`. Supported: CY, DE, ES, FR, GB, GR, IT, NL, US |
+| Google share | Optional, **1–99%** of the daily budget for Google; Meta gets the rest |
+
+**Budget split.** The user can adjust the split before creating. Without a choice, the default is **Sales 60/40** (Google/Meta) and **Leads 50/50**:
+- Sales leans to Google because Performance Max captures existing purchase intent.
+- Leads start even.
+
+The split is computed in cents (Google's share rounded half up, Meta gets the rest), so the two amounts **always add up exactly** to the daily budget: 99.99 at 60% → 59.99 + 40.00. The share is limited to 1–99% because the brief creates one campaign on *each* platform, so neither can get a zero budget.
+
+**How the plan is generated: rules and templates, no LLM.** The app must run without an API key, and templates are deterministic and easy to test.
+- **Headlines:** templates per objective ("Shop {Category}", "{Category} Deals", …) filled with each category. Any over 30 characters are dropped and the first 3–5 kept. Generic headlines fill in when the categories are too long.
+- **Descriptions:** two templates that mention the categories. A generic fallback replaces any that would exceed 90 characters.
+- **Primary text:** one sentence per objective.
+- **Keywords:** for each category: `{category}`, `buy {category}`, `{category} online`, `best {category}`. Up to 20, without duplicates.
+
+**When an LLM is integrated** (a planned `LLM_PROVIDER` option), it should propose the creative and **its own budget split** as the default. The split stays configurable: a Google share chosen by the user always overrides the LLM's proposal. Its output would go through the same validation, with one retry and then a fall back to these rules.
+
+**Validation** ([plan.py](backend/app/domain/plan.py), Pydantic). Every plan is validated, both when it is generated and again when an edited plan is sent back to create campaigns:
+- 3–5 headlines, each at most 30 characters
+- exactly 2 descriptions, each at most 90 characters
+- `budget_split` adds up exactly to `daily_budget`, with more than 0 for each platform
+- at least one supported country, one category and one keyword (keywords at most 80 characters, Google's limit)
+- unknown fields are rejected
+
+Errors name the field, e.g. `creative.headlines.2: String should have at most 30 characters`.
+
 ## Data problems found
 
 Found by profiling both files before writing code. Every dropped row is logged as a data issue with its location in the file.
