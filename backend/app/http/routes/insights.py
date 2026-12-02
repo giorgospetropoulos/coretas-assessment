@@ -11,7 +11,7 @@ from app.http.dependencies import (
     get_metrics_repository,
     get_report_query,
 )
-from app.http.schemas import InsightsOut
+from app.http.schemas.insights import InsightsOut
 from app.repositories.metrics_repository import MetricsRepository
 
 router = APIRouter(prefix="/api", tags=["insights"])

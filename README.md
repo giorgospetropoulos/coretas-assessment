@@ -158,7 +158,7 @@ The primary key `(platform, campaign_id, date)` makes a duplicate day for the sa
   - **HTTP lives in its own layer:** [frankfurter_client.py](backend/app/integrations/frankfurter_client.py) in `integrations/`. Tests replace it with a fake and never reach the internet.
 - **The default dashboard range is the last 7 days up to today**, not the last 7 days of data. The provided data ends on 2026‑11‑29, so the default view shows fewer days of data, or none, depending on when the app is run. Any range can be selected with `start` and `end`.
 - **The report currency is chosen per request** (`EUR` or `USD`, defaulting to `DEFAULT_CURRENCY`). Every amount in the response is in that currency, so sorting and totals compare like with like.
-- **Money leaves the API as decimal amounts.** Cents are turned back into 2-decimal numbers in the HTTP layer ([schemas.py](backend/app/http/schemas.py)), as the brief defines spend.
+- **Money crosses the API as decimal amounts.** Cents are converted to and from 2-decimal numbers only in the HTTP request and response models ([app/http/schemas/](backend/app/http/schemas/), one module per endpoint group, with the shared `Money` type in [money.py](backend/app/http/schemas/money.py)), as the brief defines spend.
 
 ## How source data is normalized
 
@@ -281,6 +281,62 @@ GET /api/insights?start=2026-11-23&end=2026-11-29
 ```
 
 The example is shortened to two of the five insights for this range. A range without data returns an empty `insights` list.
+
+### `POST /api/plans`
+
+Generates a media plan to preview (see [Media plan](#media-plan)). Nothing is created on the ad platforms.
+
+| Body field | Values | Default |
+|---|---|---|
+| `objective` | `sales`, `leads` | required |
+| `daily_budget` | EUR, more than 0, at most 2 decimals | required |
+| `product_categories` | list of strings, 1–10 | required |
+| `country` | 2-letter code (CY, DE, ES, FR, GB, GR, IT, NL, US) | `GR` |
+| `google_share` | whole percent 1–99 for Google; Meta gets the rest | Sales 60, Leads 50 |
+
+```
+POST /api/plans
+{"objective": "sales", "daily_budget": 100, "product_categories": ["running shoes", "sports bags"]}
+```
+
+```json
+{
+  "plan": {
+    "objective": "sales",
+    "daily_budget": 100.0,
+    "geo": ["GR"],
+    "product_categories": ["running shoes", "sports bags"],
+    "budget_split": {"google": 60.0, "meta": 40.0},
+    "creative": {
+      "headlines": [
+        "Shop Running Shoes",
+        "Shop Sports Bags",
+        "Running Shoes Deals",
+        "Sports Bags Deals",
+        "New Running Shoes In Stock"
+      ],
+      "descriptions": [
+        "Discover running shoes and sports bags at great prices. Order online today.",
+        "Quality running shoes and sports bags for every need. Browse the full range online."
+      ],
+      "primary_text": "Find the best running shoes and sports bags. Shop the collection online today."
+    },
+    "keywords": [
+      "running shoes", "buy running shoes", "running shoes online", "best running shoes",
+      "sports bags", "buy sports bags", "sports bags online", "best sports bags"
+    ]
+  },
+  "source": "rules"
+}
+```
+
+- **`budget_split`** holds amounts in EUR that add up exactly to `daily_budget`.
+- **`source`** says how the plan was generated: `rules` for now; an LLM provider would add another value.
+- **Errors:** an invalid request, or a request that breaks a plan rule, returns `422` with one entry per problem:
+
+```json
+{"detail": [{"field": "country", "message": "Unsupported country 'XX'; supported: CY, DE, ES, FR, GB, GR, IT, NL, US"}]}
+```
 
 ## How the dashboard numbers are calculated
 

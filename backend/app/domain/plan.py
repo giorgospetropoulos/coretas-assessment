@@ -66,7 +66,8 @@ class PlanValidationError(ValueError):
             [
                 {
                     "field": ".".join(str(part) for part in e["loc"]) or "plan",
-                    "message": e["msg"],
+                    # Our own rules raise ValueError; Pydantic prefixes their text.
+                    "message": e["msg"].removeprefix("Value error, "),
                 }
                 for e in error.errors()
             ]

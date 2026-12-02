@@ -11,7 +11,7 @@ from app.http.dependencies import (
     get_metrics_repository,
     get_report_query,
 )
-from app.http.schemas import CampaignReportOut
+from app.http.schemas.campaigns import CampaignReportOut
 from app.repositories.metrics_repository import MetricsRepository
 
 router = APIRouter(prefix="/api", tags=["campaigns"])
