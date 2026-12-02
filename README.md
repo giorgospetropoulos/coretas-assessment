@@ -1,0 +1,122 @@
+# Coretas take-home: unified Google & Meta Ads dashboard
+
+A small version of Coretas:
+
+- **Dashboard:** Google Ads and Meta Ads campaigns side by side.
+- **Create Campaigns:** turns three inputs into a media plan and creates one campaign on each platform. Creation is mocked.
+- **Performance insights:** rules that spot problems in the metrics and suggest an action.
+
+Ad platforms are mocked and there is no OAuth, so the app runs fully locally.
+
+## Project structure
+
+```
+coretas-assessment/
+├── data/                         # provided source files, committed unchanged
+│   ├── google_ads_campaigns.json
+│   └── meta_ads_insights.csv
+└── backend/
+    ├── pyproject.toml            # dependencies + pytest/ruff config (managed by uv)
+    ├── uv.lock                   # exact locked versions
+    ├── .env.example              # every setting, documented
+    ├── app/
+    │   ├── main.py               # FastAPI app factory; startup work runs in `lifespan`
+    │   ├── config.py             # settings from .env
+    │   ├── http/                 # HTTP layer
+    │   │   └── routes/
+    │   ├── domain/               # business logic
+    │   │   └── services/
+    │   ├── repositories/         # database access
+    │   └── integrations/         # external HTTP services
+    └── tests/
+```
+
+The backend is split into layers. Dependencies only point downwards: `http → domain → repositories / integrations`.
+
+| Layer | Responsible for | Never does |
+|---|---|---|
+| `http` | Routes, request parsing and shape validation (types, enums, ranges), status codes, turning domain errors into HTTP errors | Business rules, calculations, SQL |
+| `domain/services` | All logic: normalization, reporting, planning, platform mapping, mocked creation, insights | Import FastAPI, write SQL, know about status codes |
+| `repositories` | Database operations only (insert, select), returning plain data | Make decisions or apply business rules |
+| `integrations` | Calls to external services (e.g. FX rates) | Business rules, database access |
+
+## Setup and run
+
+Requirements: **Python 3.11+** and [uv](https://docs.astral.sh/uv/getting-started/installation/). uv can also install Python 3.11 itself if it's missing.
+
+```bash
+# 1. Install backend dependencies (creates backend/.venv)
+cd backend
+uv sync
+
+# 2. Create your local config (required: there are no defaults in code)
+cp .env.example .env          # Windows (cmd): copy .env.example .env
+
+# 3. Run the API
+uv run uvicorn app.main:app --reload
+```
+
+- Health check: http://localhost:8000/api/health → `{"status": "ok"}`
+- Interactive API docs: http://localhost:8000/docs
+
+## Tests and lint
+
+From `backend/`:
+
+```bash
+uv run pytest            # all tests
+uv run pytest -v         # list each test
+uv run ruff check .      # lint
+uv run ruff format .     # format
+```
+
+Tests don't need `.env` or a running server. [tests/conftest.py](backend/tests/conftest.py) sets its own configuration and uses a temporary database, so a test run never touches your local `coretas.db`.
+
+## Environment variables
+
+All variables live in `backend/.env`; copy [backend/.env.example](backend/.env.example). **Every variable is required.** The app refuses to start, and names the missing ones, rather than guessing defaults. **Relative paths are resolved from the `backend/` folder**, so commands work no matter which folder they are started from.
+
+| Variable | Example | Meaning |
+|---|---|---|
+| `DATABASE_PATH` | `coretas.db` | SQLite database file |
+| `DATA_DIR` | `../data` | Folder holding the two provided data files |
+| `DEFAULT_CURRENCY` | `EUR` | Currency the dashboard reports in when a request doesn't specify one (`EUR` or `USD`) |
+| `FX_FALLBACK_USD_EUR` | `0.91` | USD→EUR rate used when the ECB rates can't be fetched at startup |
+| `SIMULATE_FAILURE` | `none` | Simulate a failed campaign creation: `none`, `google`, `meta` or `both` |
+| `LOG_LEVEL` | `INFO` | Python logging level |
+
+## Decisions and trade-offs
+
+- **Layered backend (http / domain / repositories / integrations).** Each layer has one job, so the business logic is plain Python that can be tested without a database or server, and most changes touch a single module.
+- **Money is always an integer (cents).** `spend` and `conversion_value` are stored and computed as integer minor units: 36.60 EUR is stored as `3660`.
+  - **Why:** floats are binary approximations (`0.1 + 0.2 == 0.30000000000000004`). Summing hundreds of rows, and multiplying by exchange rates, makes those errors grow into totals that are off by a cent. Integer sums are exact.
+  - **Where rounding happens:** source values are parsed through `Decimal`, never float arithmetic, so the conversion is exact. Every provided amount has at most 2 decimals, and Google's `costMicros` is always a multiple of 10,000. Currency conversion rounds once per day.
+  - **Where decimals come back:** the brief defines spend as a decimal amount, so the API turns cents back into decimal amounts at the HTTP boundary. The field names stay exactly as in the unified schema; only the internal unit differs.
+  - `ctr` (a ratio) and `conversions` (Google reports fractional conversions such as `3.42`) are not money and stay as floats.
+- **The database is wiped and re-seeded on every startup.** The source files are the single source of truth, and every run starts from a known state. The trade-off is that campaigns created through the app don't survive a restart.
+- **All configuration is required.** There are no hidden defaults in code: every value is visible in `.env.example`.
+- **SQLAlchemy 2.0 ORM** for the database layer: typed models and queries, with the table defined once in Python. Repositories return plain dataclasses, so the domain never depends on the ORM.
+- **uv** for dependency management. One `uv sync` gives the exact locked environment from `uv.lock`.
+- **`httpx2` for the test client** (dev only). The installed Starlette version deprecates its `httpx` fallback for `TestClient` and recommends `httpx2`. The app itself uses `httpx` for outgoing calls.
+- *Planned, documented as they land:*
+  - **Meta clicks:** use `inline_link_clicks`.
+  - **CTR:** computed by us.
+  - **Dashboard default range:** the last 7 days up to today.
+  - **Currency:** selected per request.
+
+## Data problems found
+
+Found by profiling both files before writing code.
+
+| # | Problem | Handling |
+|---|---|---|
+| 1 | **Google duplicate row:** campaign `21458730012` has two identical rows for 2026‑11‑25 | Drop exact duplicates of (platform, campaign, date). Otherwise Sports Bags would be double counted. |
+| 2 | **Meta "Total" row** at the end of the CSV (empty `campaign_id`), summing all rows across **both currencies** | Drop it. It would double every total. Its spend (14,120.19) is used in a test as a checksum. |
+| 3 | **Google spend in micros, stored as strings** (`"36600000"` = 36.60); impressions and clicks also strings | Convert micros to cents; parse numbers explicitly |
+| 4 | **Renamed campaign:** `PMax \| Running Shoes` becomes `PMax \| Running Shoes \| GR` from 2026‑11‑25 | Group by campaign ID, not name; show the latest name |
+| 5 | **Status change:** `Search \| Gym Equipment` is paused from 2026‑11‑25, with all-zero rows | Keep the daily status; show the latest status |
+| 6 | **Two Meta accounts in different currencies:** two US campaigns (`act_552019384417`) are in **USD**, the rest in EUR | Keep each campaign's own currency; convert per day at ECB rates when reporting |
+| 7 | **Meta `ctr` column** is a percentage (`2.28` = 2.28%) and based on all clicks | Ignored; CTR = clicks / impressions computed by us |
+| 8 | **Meta `clicks` vs `inline_link_clicks`:** `clicks` counts every interaction (likes, profile clicks…) and is about twice the link clicks | Use `inline_link_clicks`, which compares with Google clicks |
+| 9 | **Meta leads campaigns report no conversion value** (`actions:lead` only) | `conversion_value = null` (not reported, which is different from 0); the dashboard shows conversions instead |
+| 10 | **Zero-impression days:** Meta `Sales \| Kids Sportswear` (11‑27, 11‑28) and the paused Google campaign | CTR = 0 when impressions are 0 |
