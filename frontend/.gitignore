@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# The root .gitignore (Python template) ignores every lib/ folder; keep the frontend source one.
+!/src/lib/

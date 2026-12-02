@@ -412,6 +412,28 @@ POST /api/campaigns?simulate_failure=google
 
 `request_body` is the full body built for the platform (shortened here), so the preview or a reviewer can see exactly what would be sent. Both campaigns then appear in `GET /api/campaigns` with their status and zero metrics.
 
+## Frontend
+
+React + TypeScript built with Vite, [antd](https://ant.design) for the UI components and [TanStack Query](https://tanstack.com/query) for loading data from the API.
+
+```
+frontend/src/
+├── api/
+│   ├── types/          # every shared type, one file each (Campaign.ts, MediaPlan.ts, FieldError.ts, …)
+│   │   └── index.ts    # re-exports them all: import type { Campaign } from '../api/types'
+│   ├── client.ts       # fetch wrapper: JSON in/out, every failure becomes an ApiError
+│   └── endpoints.ts    # one function per endpoint: getCampaigns, getInsights, createPlan, createCampaigns
+├── lib/
+│   ├── format.ts       # money (€1,439.65), CTR (1.63%), counts (221,316), conversions
+│   └── budget.ts       # Google/Meta budget split, mirrored from the backend
+└── components/         # the dashboard and the Create Campaigns flow
+```
+
+- **Types mirror the API.** The request and response types in [api/types/](frontend/src/api/types/) match the backend's schemas one-to-one, e.g. `Campaign.conversion_value: number | null`, where `null` means not reported. Each type has its own file, and `index.ts` re-exports them.
+- **One error shape.** The backend reports problems in two shapes: plan rules as `{field, message}`, and FastAPI's own request validation as `{loc, msg}`. [client.ts](frontend/src/api/client.ts) turns both, plus plain messages and an unreachable server, into an `ApiError` with a list of `{field, message}`. The UI can therefore show each error next to its field (e.g. `creative.headlines.0`) without caring where it came from.
+- **Empty filters aren't sent**, so the backend's defaults apply (e.g. the default date range).
+- **The budget split is mirrored in cents.** In the Create Campaigns modal, the Google/Meta amounts update live as the share slider moves. [budget.ts](frontend/src/lib/budget.ts) computes them exactly like the backend: integer cents, Google rounded half up, Meta gets the rest, so 99.99 at 60% → 59.99 + 40.00. Its tests use the same cases as the backend's. The backend still validates the plan again when campaigns are created.
+
 ## How the dashboard numbers are calculated
 
 [app/domain/services/reporting_service.py](backend/app/domain/services/reporting_service.py) builds the dashboard report for a date range and a currency:
