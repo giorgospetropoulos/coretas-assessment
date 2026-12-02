@@ -156,9 +156,9 @@ The primary key `(platform, campaign_id, date)` makes a duplicate day for the sa
   - **Rounding:** a conversion rounds once, to whole cents (half up), so money stays an integer.
   - **Offline:** if the rates can't be fetched at startup, the app still starts. It uses the fixed `FX_FALLBACK_USD_EUR` for every day and logs a warning saying so.
   - **HTTP lives in its own layer:** [frankfurter_client.py](backend/app/integrations/frankfurter_client.py) in `integrations/`. Tests replace it with a fake and never reach the internet.
-- *Planned, documented as they land:*
-  - **Dashboard default range:** the last 7 days up to today.
-  - **Currency:** selected per request.
+- **The default dashboard range is the last 7 days up to today**, not the last 7 days of data. The provided data ends on 2026‑11‑29, so the default view shows fewer days of data, or none, depending on when the app is run. Any range can be selected with `start` and `end`.
+- **The report currency is chosen per request** (`EUR` or `USD`, defaulting to `DEFAULT_CURRENCY`). Every amount in the response is in that currency, so sorting and totals compare like with like.
+- **Money leaves the API as decimal amounts.** Cents are turned back into 2-decimal numbers in the HTTP layer ([schemas.py](backend/app/http/schemas.py)), as the brief defines spend.
 
 ## How source data is normalized
 
@@ -179,6 +179,67 @@ The primary key `(platform, campaign_id, date)` makes a duplicate day for the sa
 | `currency` | `customer.currencyCode` | `account_currency` |
 
 Empty count cells in the Meta CSV mean 0. A reported value of 0 stays 0; only a missing value becomes `null`.
+
+## API
+
+Interactive documentation for every endpoint: http://localhost:8000/docs
+
+### `GET /api/campaigns`
+
+Every campaign with its metrics summed over a date range, plus a totals row.
+
+| Query parameter | Values | Default |
+|---|---|---|
+| `start` | date, `YYYY-MM-DD` | 6 days before `end` |
+| `end` | date, `YYYY-MM-DD` | today |
+| `currency` | `EUR`, `USD` | `DEFAULT_CURRENCY` |
+| `platform` | `google`, `meta` | all |
+| `campaign_type` | `pmax`, `search`, `sales`, `leads` | all |
+
+```
+GET /api/campaigns?start=2026-11-23&end=2026-11-29&currency=EUR
+```
+
+```json
+{
+  "start": "2026-11-23",
+  "end": "2026-11-29",
+  "currency": "EUR",
+  "fx_source": "ecb",
+  "campaigns": [
+    {
+      "platform": "google",
+      "campaign_id": "21458730016",
+      "campaign_name": "PMax | Clearance",
+      "campaign_type": "pmax",
+      "status": "active",
+      "spend": 315.55,
+      "impressions": 54286,
+      "clicks": 883,
+      "ctr": 0.016265703864716503,
+      "conversions": 36.31,
+      "conversion_value": 1438.45,
+      "currency": "EUR"
+    }
+  ],
+  "totals": {
+    "spend": 10179.13,
+    "impressions": 1350660,
+    "clicks": 16921,
+    "ctr": 0.012527949298861297,
+    "conversion_value": 41880.78,
+    "currency": "EUR"
+  }
+}
+```
+
+The example is shortened to one of the 20 campaigns.
+
+- **Money** (`spend`, `conversion_value`) is a decimal amount in the requested currency.
+- **`ctr`** is a ratio (`0.0163` = 1.63%).
+- **`conversion_value`** is `null` when the campaign reports no value in the range (Meta leads campaigns).
+- **`fx_source`** is `ecb`, or `fallback` when the fixed rate from `.env` was used.
+- **Errors:** an invalid date, currency, platform or campaign type, or `start` after `end`, returns `422` with a message explaining the problem.
 
 ## How the dashboard numbers are calculated
 
