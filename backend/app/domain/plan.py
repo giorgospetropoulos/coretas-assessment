@@ -19,6 +19,9 @@ from pydantic import (
 
 Objective = Literal["sales", "leads"]
 
+# The daily budget is entered in EUR (the brief's input), so planned campaigns are in EUR.
+PLAN_CURRENCY = "EUR"
+
 HEADLINE_MAX_LENGTH = 30
 DESCRIPTION_MAX_LENGTH = 90
 KEYWORD_MAX_LENGTH = 80  # Google Ads keyword limit

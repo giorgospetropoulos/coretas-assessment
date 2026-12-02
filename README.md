@@ -132,6 +132,16 @@ SQLite, with a single table `campaign_daily_metrics`. Each row is one campaign o
 
 The primary key `(platform, campaign_id, date)` makes a duplicate day for the same campaign impossible.
 
+## What is real and what is mocked
+
+| Real | Mocked |
+|---|---|
+| The provided Google Ads and Meta data, loaded into SQLite and normalized | The ad platform APIs: no campaign is really created on Google or Meta |
+| Every number on the dashboard and in the insights, computed from that data | The campaign IDs returned on creation (`google-…`, `meta-…`) |
+| USD/EUR exchange rates: live ECB rates from the Frankfurter API | Account, page, pixel and lead form IDs, landing URL and image in the request bodies (placeholders) |
+| Media plan generation and validation | OAuth and ad account connection (skipped, as the brief allows) |
+| The request bodies built for each platform, following each API's structure | Metrics for new campaigns: they stay at zero, as nothing really runs |
+
 ## Decisions and trade-offs
 
 - **Layered backend (http / domain / repositories / integrations).** Each layer has one job, so the business logic is plain Python that can be tested without a database or server, and most changes touch a single module.
@@ -462,6 +472,26 @@ One mapper per platform turns the platform-agnostic plan into the request body t
 - **Google:** a Performance Max asset group also needs images, a logo, a long headline and a business name before it can serve.
 - **Meta:** the image must be uploaded first (its hash is used instead of a URL).
 - **Both:** OAuth, error handling for each API's validation errors, and retries.
+
+## Campaign creation (mocked)
+
+"Create All" creates the planned campaign on both platforms through [creation_service.py](backend/app/domain/services/creation_service.py). For **each platform, independently**:
+
+1. **Map** the plan to the platform's request body (see [Platform mapping](#platform-mapping)).
+2. **Submit** it. This is mocked by `_submit()`, the one place a real API call would go: it logs the full request body and returns a mock campaign ID (`google-3f9a1c…`, `meta-8b2e47…`).
+3. **Store** the campaign in the database, so it appears in the dashboard:
+   - status `created`, with zero metrics and today's date
+   - type `pmax` on Google, and `sales` or `leads` on Meta
+   - currency EUR
+
+**One platform failing never blocks the other.** Any error on one platform (a rejected request, or even a bug in its mapper) is caught for that platform only:
+- its campaign is stored with status **`failed`** and a local ID (`failed-google-…`)
+- the error is returned and logged
+- the other platform carries on
+
+Created campaigns live in the database until the next restart, which re-seeds from the data files.
+
+**Simulating a failure:** set `SIMULATE_FAILURE` in `backend/.env` to `google`, `meta` or `both` (default `none`) and restart. The chosen platform's submit then fails with "Simulated … failure".
 
 ## Data problems found
 
