@@ -1,0 +1,3248 @@
+{
+  "results": [
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730011",
+        "id": "21458730011",
+        "name": "PMax | Running Shoes",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "36600000",
+        "impressions": "9912",
+        "clicks": "120",
+        "conversions": 4.0,
+        "conversionsValue": 397.97
+      },
+      "segments": {
+        "date": "2026-11-16"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730011",
+        "id": "21458730011",
+        "name": "PMax | Running Shoes",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "56510000",
+        "impressions": "13467",
+        "clicks": "169",
+        "conversions": 5.15,
+        "conversionsValue": 461.72
+      },
+      "segments": {
+        "date": "2026-11-17"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730011",
+        "id": "21458730011",
+        "name": "PMax | Running Shoes",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "74260000",
+        "impressions": "13139",
+        "clicks": "205",
+        "conversions": 8.35,
+        "conversionsValue": 825.19
+      },
+      "segments": {
+        "date": "2026-11-18"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730011",
+        "id": "21458730011",
+        "name": "PMax | Running Shoes",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "61060000",
+        "impressions": "12436",
+        "clicks": "166",
+        "conversions": 7.0,
+        "conversionsValue": 599.36
+      },
+      "segments": {
+        "date": "2026-11-19"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730011",
+        "id": "21458730011",
+        "name": "PMax | Running Shoes",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "53110000",
+        "impressions": "10307",
+        "clicks": "167",
+        "conversions": 5.4,
+        "conversionsValue": 559.91
+      },
+      "segments": {
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730011",
+        "id": "21458730011",
+        "name": "PMax | Running Shoes",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "48250000",
+        "impressions": "11757",
+        "clicks": "148",
+        "conversions": 5.24,
+        "conversionsValue": 482.26
+      },
+      "segments": {
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730011",
+        "id": "21458730011",
+        "name": "PMax | Running Shoes",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "74440000",
+        "impressions": "11166",
+        "clicks": "188",
+        "conversions": 7.15,
+        "conversionsValue": 743.52
+      },
+      "segments": {
+        "date": "2026-11-22"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730011",
+        "id": "21458730011",
+        "name": "PMax | Running Shoes",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "46600000",
+        "impressions": "12100",
+        "clicks": "151",
+        "conversions": 5.95,
+        "conversionsValue": 608.83
+      },
+      "segments": {
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730011",
+        "id": "21458730011",
+        "name": "PMax | Running Shoes",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "72320000",
+        "impressions": "11962",
+        "clicks": "185",
+        "conversions": 5.68,
+        "conversionsValue": 510.23
+      },
+      "segments": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730011",
+        "id": "21458730011",
+        "name": "PMax | Running Shoes | GR",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "85900000",
+        "impressions": "11370",
+        "clicks": "204",
+        "conversions": 8.77,
+        "conversionsValue": 813.18
+      },
+      "segments": {
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730011",
+        "id": "21458730011",
+        "name": "PMax | Running Shoes | GR",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "64920000",
+        "impressions": "12714",
+        "clicks": "201",
+        "conversions": 7.15,
+        "conversionsValue": 639.79
+      },
+      "segments": {
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730011",
+        "id": "21458730011",
+        "name": "PMax | Running Shoes | GR",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "69990000",
+        "impressions": "11187",
+        "clicks": "181",
+        "conversions": 5.62,
+        "conversionsValue": 548.31
+      },
+      "segments": {
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730011",
+        "id": "21458730011",
+        "name": "PMax | Running Shoes | GR",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "61910000",
+        "impressions": "13375",
+        "clicks": "219",
+        "conversions": 7.82,
+        "conversionsValue": 815.63
+      },
+      "segments": {
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730011",
+        "id": "21458730011",
+        "name": "PMax | Running Shoes | GR",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "56990000",
+        "impressions": "13562",
+        "clicks": "181",
+        "conversions": 7.52,
+        "conversionsValue": 650.95
+      },
+      "segments": {
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730012",
+        "id": "21458730012",
+        "name": "PMax | Sports Bags",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "23780000",
+        "impressions": "5131",
+        "clicks": "72",
+        "conversions": 1.85,
+        "conversionsValue": 120.17
+      },
+      "segments": {
+        "date": "2026-11-16"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730012",
+        "id": "21458730012",
+        "name": "PMax | Sports Bags",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "32860000",
+        "impressions": "7323",
+        "clicks": "105",
+        "conversions": 3.31,
+        "conversionsValue": 194.45
+      },
+      "segments": {
+        "date": "2026-11-17"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730012",
+        "id": "21458730012",
+        "name": "PMax | Sports Bags",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "28480000",
+        "impressions": "7633",
+        "clicks": "94",
+        "conversions": 2.58,
+        "conversionsValue": 156.7
+      },
+      "segments": {
+        "date": "2026-11-18"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730012",
+        "id": "21458730012",
+        "name": "PMax | Sports Bags",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "27860000",
+        "impressions": "6076",
+        "clicks": "83",
+        "conversions": 2.56,
+        "conversionsValue": 149.36
+      },
+      "segments": {
+        "date": "2026-11-19"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730012",
+        "id": "21458730012",
+        "name": "PMax | Sports Bags",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "18770000",
+        "impressions": "5566",
+        "clicks": "70",
+        "conversions": 1.78,
+        "conversionsValue": 98.46
+      },
+      "segments": {
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730012",
+        "id": "21458730012",
+        "name": "PMax | Sports Bags",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "31660000",
+        "impressions": "7570",
+        "clicks": "82",
+        "conversions": 2.54,
+        "conversionsValue": 148.89
+      },
+      "segments": {
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730012",
+        "id": "21458730012",
+        "name": "PMax | Sports Bags",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "39500000",
+        "impressions": "7440",
+        "clicks": "111",
+        "conversions": 3.85,
+        "conversionsValue": 247.67
+      },
+      "segments": {
+        "date": "2026-11-22"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730012",
+        "id": "21458730012",
+        "name": "PMax | Sports Bags",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "18560000",
+        "impressions": "5047",
+        "clicks": "68",
+        "conversions": 2.3,
+        "conversionsValue": 144.92
+      },
+      "segments": {
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730012",
+        "id": "21458730012",
+        "name": "PMax | Sports Bags",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "27470000",
+        "impressions": "7625",
+        "clicks": "89",
+        "conversions": 2.37,
+        "conversionsValue": 128.07
+      },
+      "segments": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730012",
+        "id": "21458730012",
+        "name": "PMax | Sports Bags",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "34510000",
+        "impressions": "7957",
+        "clicks": "114",
+        "conversions": 3.42,
+        "conversionsValue": 192.01
+      },
+      "segments": {
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730012",
+        "id": "21458730012",
+        "name": "PMax | Sports Bags",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "34510000",
+        "impressions": "7957",
+        "clicks": "114",
+        "conversions": 3.42,
+        "conversionsValue": 192.01
+      },
+      "segments": {
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730012",
+        "id": "21458730012",
+        "name": "PMax | Sports Bags",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "24160000",
+        "impressions": "5435",
+        "clicks": "78",
+        "conversions": 2.45,
+        "conversionsValue": 150.2
+      },
+      "segments": {
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730012",
+        "id": "21458730012",
+        "name": "PMax | Sports Bags",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "18910000",
+        "impressions": "5626",
+        "clicks": "67",
+        "conversions": 2.31,
+        "conversionsValue": 150.31
+      },
+      "segments": {
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730012",
+        "id": "21458730012",
+        "name": "PMax | Sports Bags",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "22600000",
+        "impressions": "5002",
+        "clicks": "65",
+        "conversions": 1.7,
+        "conversionsValue": 99.2
+      },
+      "segments": {
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730012",
+        "id": "21458730012",
+        "name": "PMax | Sports Bags",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "20870000",
+        "impressions": "6259",
+        "clicks": "70",
+        "conversions": 2.15,
+        "conversionsValue": 118.13
+      },
+      "segments": {
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730013",
+        "id": "21458730013",
+        "name": "PMax | Trail Gear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "40100000",
+        "impressions": "5990",
+        "clicks": "90",
+        "conversions": 3.1,
+        "conversionsValue": 315.48
+      },
+      "segments": {
+        "date": "2026-11-16"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730013",
+        "id": "21458730013",
+        "name": "PMax | Trail Gear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "26600000",
+        "impressions": "5946",
+        "clicks": "94",
+        "conversions": 3.23,
+        "conversionsValue": 362.87
+      },
+      "segments": {
+        "date": "2026-11-17"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730013",
+        "id": "21458730013",
+        "name": "PMax | Trail Gear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "30480000",
+        "impressions": "4867",
+        "clicks": "76",
+        "conversions": 2.76,
+        "conversionsValue": 316.53
+      },
+      "segments": {
+        "date": "2026-11-18"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730013",
+        "id": "21458730013",
+        "name": "PMax | Trail Gear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "34200000",
+        "impressions": "5634",
+        "clicks": "90",
+        "conversions": 2.99,
+        "conversionsValue": 330.06
+      },
+      "segments": {
+        "date": "2026-11-19"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730013",
+        "id": "21458730013",
+        "name": "PMax | Trail Gear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "14450000",
+        "impressions": "4495",
+        "clicks": "55",
+        "conversions": 1.55,
+        "conversionsValue": 172.34
+      },
+      "segments": {
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730013",
+        "id": "21458730013",
+        "name": "PMax | Trail Gear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "20610000",
+        "impressions": "6410",
+        "clicks": "78",
+        "conversions": 2.77,
+        "conversionsValue": 288.18
+      },
+      "segments": {
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730013",
+        "id": "21458730013",
+        "name": "PMax | Trail Gear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "16640000",
+        "impressions": "4128",
+        "clicks": "63",
+        "conversions": 1.94,
+        "conversionsValue": 220.61
+      },
+      "segments": {
+        "date": "2026-11-22"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730013",
+        "id": "21458730013",
+        "name": "PMax | Trail Gear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "26440000",
+        "impressions": "4877",
+        "clicks": "67",
+        "conversions": 2.59,
+        "conversionsValue": 289.24
+      },
+      "segments": {
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730013",
+        "id": "21458730013",
+        "name": "PMax | Trail Gear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "30860000",
+        "impressions": "4995",
+        "clicks": "75",
+        "conversions": 2.27,
+        "conversionsValue": 229.57
+      },
+      "segments": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730013",
+        "id": "21458730013",
+        "name": "PMax | Trail Gear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "24580000",
+        "impressions": "5765",
+        "clicks": "74",
+        "conversions": 2.84,
+        "conversionsValue": 284.54
+      },
+      "segments": {
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730013",
+        "id": "21458730013",
+        "name": "PMax | Trail Gear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "19780000",
+        "impressions": "4403",
+        "clicks": "50",
+        "conversions": 1.88,
+        "conversionsValue": 190.64
+      },
+      "segments": {
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730013",
+        "id": "21458730013",
+        "name": "PMax | Trail Gear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "19360000",
+        "impressions": "4784",
+        "clicks": "57",
+        "conversions": 1.88,
+        "conversionsValue": 197.64
+      },
+      "segments": {
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730013",
+        "id": "21458730013",
+        "name": "PMax | Trail Gear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "20410000",
+        "impressions": "5023",
+        "clicks": "77",
+        "conversions": 2.9,
+        "conversionsValue": 341.71
+      },
+      "segments": {
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730013",
+        "id": "21458730013",
+        "name": "PMax | Trail Gear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "22490000",
+        "impressions": "4401",
+        "clicks": "50",
+        "conversions": 1.9,
+        "conversionsValue": 228.6
+      },
+      "segments": {
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730014",
+        "id": "21458730014",
+        "name": "PMax | Fitness Apparel",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "26730000",
+        "impressions": "7968",
+        "clicks": "77",
+        "conversions": 1.7,
+        "conversionsValue": 91.65
+      },
+      "segments": {
+        "date": "2026-11-16"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730014",
+        "id": "21458730014",
+        "name": "PMax | Fitness Apparel",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "17530000",
+        "impressions": "7240",
+        "clicks": "70",
+        "conversions": 1.67,
+        "conversionsValue": 99.69
+      },
+      "segments": {
+        "date": "2026-11-17"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730014",
+        "id": "21458730014",
+        "name": "PMax | Fitness Apparel",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "35040000",
+        "impressions": "8863",
+        "clicks": "90",
+        "conversions": 2.46,
+        "conversionsValue": 142.97
+      },
+      "segments": {
+        "date": "2026-11-18"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730014",
+        "id": "21458730014",
+        "name": "PMax | Fitness Apparel",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "32310000",
+        "impressions": "9711",
+        "clicks": "115",
+        "conversions": 2.64,
+        "conversionsValue": 158.81
+      },
+      "segments": {
+        "date": "2026-11-19"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730014",
+        "id": "21458730014",
+        "name": "PMax | Fitness Apparel",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "29370000",
+        "impressions": "9372",
+        "clicks": "112",
+        "conversions": 2.59,
+        "conversionsValue": 129.63
+      },
+      "segments": {
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730014",
+        "id": "21458730014",
+        "name": "PMax | Fitness Apparel",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "41630000",
+        "impressions": "8952",
+        "clicks": "99",
+        "conversions": 2.14,
+        "conversionsValue": 128.55
+      },
+      "segments": {
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730014",
+        "id": "21458730014",
+        "name": "PMax | Fitness Apparel",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "24000000",
+        "impressions": "7328",
+        "clicks": "91",
+        "conversions": 1.88,
+        "conversionsValue": 110.88
+      },
+      "segments": {
+        "date": "2026-11-22"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730014",
+        "id": "21458730014",
+        "name": "PMax | Fitness Apparel",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "35100000",
+        "impressions": "8653",
+        "clicks": "82",
+        "conversions": 1.84,
+        "conversionsValue": 103.11
+      },
+      "segments": {
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730014",
+        "id": "21458730014",
+        "name": "PMax | Fitness Apparel",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "33950000",
+        "impressions": "9536",
+        "clicks": "89",
+        "conversions": 2.28,
+        "conversionsValue": 120.79
+      },
+      "segments": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730014",
+        "id": "21458730014",
+        "name": "PMax | Fitness Apparel",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "31070000",
+        "impressions": "8068",
+        "clicks": "79",
+        "conversions": 1.77,
+        "conversionsValue": 95.32
+      },
+      "segments": {
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730014",
+        "id": "21458730014",
+        "name": "PMax | Fitness Apparel",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "38580000",
+        "impressions": "9751",
+        "clicks": "113",
+        "conversions": 3.31,
+        "conversionsValue": 197.92
+      },
+      "segments": {
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730014",
+        "id": "21458730014",
+        "name": "PMax | Fitness Apparel",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "34180000",
+        "impressions": "7038",
+        "clicks": "76",
+        "conversions": 2.28,
+        "conversionsValue": 114.7
+      },
+      "segments": {
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730014",
+        "id": "21458730014",
+        "name": "PMax | Fitness Apparel",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "24050000",
+        "impressions": "7873",
+        "clicks": "87",
+        "conversions": 2.04,
+        "conversionsValue": 102.52
+      },
+      "segments": {
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730014",
+        "id": "21458730014",
+        "name": "PMax | Fitness Apparel",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "23650000",
+        "impressions": "8000",
+        "clicks": "84",
+        "conversions": 2.38,
+        "conversionsValue": 136.23
+      },
+      "segments": {
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730015",
+        "id": "21458730015",
+        "name": "PMax | Kids Sportswear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "24270000",
+        "impressions": "4252",
+        "clicks": "59",
+        "conversions": 1.61,
+        "conversionsValue": 74.88
+      },
+      "segments": {
+        "date": "2026-11-16"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730015",
+        "id": "21458730015",
+        "name": "PMax | Kids Sportswear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "17600000",
+        "impressions": "4135",
+        "clicks": "46",
+        "conversions": 1.44,
+        "conversionsValue": 60.06
+      },
+      "segments": {
+        "date": "2026-11-17"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730015",
+        "id": "21458730015",
+        "name": "PMax | Kids Sportswear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "17530000",
+        "impressions": "3236",
+        "clicks": "44",
+        "conversions": 1.04,
+        "conversionsValue": 44.76
+      },
+      "segments": {
+        "date": "2026-11-18"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730015",
+        "id": "21458730015",
+        "name": "PMax | Kids Sportswear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "12790000",
+        "impressions": "3431",
+        "clicks": "44",
+        "conversions": 1.25,
+        "conversionsValue": 53.59
+      },
+      "segments": {
+        "date": "2026-11-19"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730015",
+        "id": "21458730015",
+        "name": "PMax | Kids Sportswear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "18990000",
+        "impressions": "4000",
+        "clicks": "44",
+        "conversions": 0.99,
+        "conversionsValue": 45.75
+      },
+      "segments": {
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730015",
+        "id": "21458730015",
+        "name": "PMax | Kids Sportswear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "13040000",
+        "impressions": "4698",
+        "clicks": "52",
+        "conversions": 1.54,
+        "conversionsValue": 71.2
+      },
+      "segments": {
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730015",
+        "id": "21458730015",
+        "name": "PMax | Kids Sportswear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "12860000",
+        "impressions": "3536",
+        "clicks": "38",
+        "conversions": 1.1,
+        "conversionsValue": 50.1
+      },
+      "segments": {
+        "date": "2026-11-22"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730015",
+        "id": "21458730015",
+        "name": "PMax | Kids Sportswear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "14080000",
+        "impressions": "3229",
+        "clicks": "33",
+        "conversions": 1.02,
+        "conversionsValue": 46.32
+      },
+      "segments": {
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730015",
+        "id": "21458730015",
+        "name": "PMax | Kids Sportswear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "19470000",
+        "impressions": "4709",
+        "clicks": "54",
+        "conversions": 1.42,
+        "conversionsValue": 58.04
+      },
+      "segments": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730015",
+        "id": "21458730015",
+        "name": "PMax | Kids Sportswear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "20870000",
+        "impressions": "3746",
+        "clicks": "51",
+        "conversions": 1.56,
+        "conversionsValue": 75.8
+      },
+      "segments": {
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730015",
+        "id": "21458730015",
+        "name": "PMax | Kids Sportswear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "16870000",
+        "impressions": "3430",
+        "clicks": "44",
+        "conversions": 1.12,
+        "conversionsValue": 51.0
+      },
+      "segments": {
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730015",
+        "id": "21458730015",
+        "name": "PMax | Kids Sportswear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "20950000",
+        "impressions": "4791",
+        "clicks": "56",
+        "conversions": 1.32,
+        "conversionsValue": 64.51
+      },
+      "segments": {
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730015",
+        "id": "21458730015",
+        "name": "PMax | Kids Sportswear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "20910000",
+        "impressions": "4770",
+        "clicks": "51",
+        "conversions": 1.21,
+        "conversionsValue": 53.49
+      },
+      "segments": {
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730015",
+        "id": "21458730015",
+        "name": "PMax | Kids Sportswear",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "13920000",
+        "impressions": "3367",
+        "clicks": "44",
+        "conversions": 1.38,
+        "conversionsValue": 65.85
+      },
+      "segments": {
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730016",
+        "id": "21458730016",
+        "name": "PMax | Clearance",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "41560000",
+        "impressions": "7016",
+        "clicks": "102",
+        "conversions": 3.74,
+        "conversionsValue": 160.74
+      },
+      "segments": {
+        "date": "2026-11-16"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730016",
+        "id": "21458730016",
+        "name": "PMax | Clearance",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "47120000",
+        "impressions": "7927",
+        "clicks": "114",
+        "conversions": 4.78,
+        "conversionsValue": 183.75
+      },
+      "segments": {
+        "date": "2026-11-17"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730016",
+        "id": "21458730016",
+        "name": "PMax | Clearance",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "37820000",
+        "impressions": "6932",
+        "clicks": "99",
+        "conversions": 4.06,
+        "conversionsValue": 155.21
+      },
+      "segments": {
+        "date": "2026-11-18"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730016",
+        "id": "21458730016",
+        "name": "PMax | Clearance",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "36090000",
+        "impressions": "6284",
+        "clicks": "118",
+        "conversions": 5.27,
+        "conversionsValue": 206.57
+      },
+      "segments": {
+        "date": "2026-11-19"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730016",
+        "id": "21458730016",
+        "name": "PMax | Clearance",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "31430000",
+        "impressions": "8196",
+        "clicks": "123",
+        "conversions": 5.92,
+        "conversionsValue": 225.49
+      },
+      "segments": {
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730016",
+        "id": "21458730016",
+        "name": "PMax | Clearance",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "47590000",
+        "impressions": "8378",
+        "clicks": "157",
+        "conversions": 5.75,
+        "conversionsValue": 226.99
+      },
+      "segments": {
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730016",
+        "id": "21458730016",
+        "name": "PMax | Clearance",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "53630000",
+        "impressions": "8984",
+        "clicks": "159",
+        "conversions": 7.91,
+        "conversionsValue": 292.08
+      },
+      "segments": {
+        "date": "2026-11-22"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730016",
+        "id": "21458730016",
+        "name": "PMax | Clearance",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "30550000",
+        "impressions": "8361",
+        "clicks": "118",
+        "conversions": 4.9,
+        "conversionsValue": 196.78
+      },
+      "segments": {
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730016",
+        "id": "21458730016",
+        "name": "PMax | Clearance",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "61330000",
+        "impressions": "8205",
+        "clicks": "140",
+        "conversions": 6.45,
+        "conversionsValue": 242.37
+      },
+      "segments": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730016",
+        "id": "21458730016",
+        "name": "PMax | Clearance",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "39820000",
+        "impressions": "7766",
+        "clicks": "104",
+        "conversions": 4.16,
+        "conversionsValue": 160.21
+      },
+      "segments": {
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730016",
+        "id": "21458730016",
+        "name": "PMax | Clearance",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "35040000",
+        "impressions": "6510",
+        "clicks": "113",
+        "conversions": 4.48,
+        "conversionsValue": 175.92
+      },
+      "segments": {
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730016",
+        "id": "21458730016",
+        "name": "PMax | Clearance",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "47280000",
+        "impressions": "7648",
+        "clicks": "131",
+        "conversions": 4.96,
+        "conversionsValue": 204.94
+      },
+      "segments": {
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730016",
+        "id": "21458730016",
+        "name": "PMax | Clearance",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "55540000",
+        "impressions": "7552",
+        "clicks": "129",
+        "conversions": 5.71,
+        "conversionsValue": 219.31
+      },
+      "segments": {
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730016",
+        "id": "21458730016",
+        "name": "PMax | Clearance",
+        "advertisingChannelType": "PERFORMANCE_MAX",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "45990000",
+        "impressions": "8244",
+        "clicks": "148",
+        "conversions": 5.65,
+        "conversionsValue": 238.92
+      },
+      "segments": {
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730021",
+        "id": "21458730021",
+        "name": "Search | Brand",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "142310000",
+        "impressions": "2121",
+        "clicks": "225",
+        "conversions": 21.98,
+        "conversionsValue": 1450.5
+      },
+      "segments": {
+        "date": "2026-11-16"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730021",
+        "id": "21458730021",
+        "name": "Search | Brand",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "195340000",
+        "impressions": "1984",
+        "clicks": "222",
+        "conversions": 24.3,
+        "conversionsValue": 1755.04
+      },
+      "segments": {
+        "date": "2026-11-17"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730021",
+        "id": "21458730021",
+        "name": "Search | Brand",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "128960000",
+        "impressions": "1790",
+        "clicks": "180",
+        "conversions": 16.81,
+        "conversionsValue": 1251.64
+      },
+      "segments": {
+        "date": "2026-11-18"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730021",
+        "id": "21458730021",
+        "name": "Search | Brand",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "112710000",
+        "impressions": "2269",
+        "clicks": "203",
+        "conversions": 22.79,
+        "conversionsValue": 1482.78
+      },
+      "segments": {
+        "date": "2026-11-19"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730021",
+        "id": "21458730021",
+        "name": "Search | Brand",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "88620000",
+        "impressions": "1547",
+        "clicks": "139",
+        "conversions": 15.84,
+        "conversionsValue": 1014.07
+      },
+      "segments": {
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730021",
+        "id": "21458730021",
+        "name": "Search | Brand",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "152700000",
+        "impressions": "1924",
+        "clicks": "222",
+        "conversions": 24.14,
+        "conversionsValue": 1650.59
+      },
+      "segments": {
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730021",
+        "id": "21458730021",
+        "name": "Search | Brand",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "124490000",
+        "impressions": "1909",
+        "clicks": "171",
+        "conversions": 13.72,
+        "conversionsValue": 1008.61
+      },
+      "segments": {
+        "date": "2026-11-22"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730021",
+        "id": "21458730021",
+        "name": "Search | Brand",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "208350000",
+        "impressions": "2288",
+        "clicks": "264",
+        "conversions": 23.43,
+        "conversionsValue": 1739.85
+      },
+      "segments": {
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730021",
+        "id": "21458730021",
+        "name": "Search | Brand",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "94800000",
+        "impressions": "2212",
+        "clicks": "223",
+        "conversions": 20.06,
+        "conversionsValue": 1502.03
+      },
+      "segments": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730021",
+        "id": "21458730021",
+        "name": "Search | Brand",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "106230000",
+        "impressions": "1967",
+        "clicks": "168",
+        "conversions": 17.01,
+        "conversionsValue": 1204.73
+      },
+      "segments": {
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730021",
+        "id": "21458730021",
+        "name": "Search | Brand",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "181830000",
+        "impressions": "1824",
+        "clicks": "215",
+        "conversions": 22.47,
+        "conversionsValue": 1641.88
+      },
+      "segments": {
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730021",
+        "id": "21458730021",
+        "name": "Search | Brand",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "167270000",
+        "impressions": "2016",
+        "clicks": "196",
+        "conversions": 19.18,
+        "conversionsValue": 1251.08
+      },
+      "segments": {
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730021",
+        "id": "21458730021",
+        "name": "Search | Brand",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "124980000",
+        "impressions": "2382",
+        "clicks": "236",
+        "conversions": 21.21,
+        "conversionsValue": 1525.58
+      },
+      "segments": {
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730021",
+        "id": "21458730021",
+        "name": "Search | Brand",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "163140000",
+        "impressions": "2284",
+        "clicks": "254",
+        "conversions": 22.75,
+        "conversionsValue": 1573.35
+      },
+      "segments": {
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730022",
+        "id": "21458730022",
+        "name": "Search | Running Shoes Generic",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "84670000",
+        "impressions": "3461",
+        "clicks": "158",
+        "conversions": 3.92,
+        "conversionsValue": 355.63
+      },
+      "segments": {
+        "date": "2026-11-16"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730022",
+        "id": "21458730022",
+        "name": "Search | Running Shoes Generic",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "57970000",
+        "impressions": "2283",
+        "clicks": "98",
+        "conversions": 2.18,
+        "conversionsValue": 184.98
+      },
+      "segments": {
+        "date": "2026-11-17"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730022",
+        "id": "21458730022",
+        "name": "Search | Running Shoes Generic",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "91970000",
+        "impressions": "2849",
+        "clicks": "137",
+        "conversions": 3.59,
+        "conversionsValue": 304.16
+      },
+      "segments": {
+        "date": "2026-11-18"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730022",
+        "id": "21458730022",
+        "name": "Search | Running Shoes Generic",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "107530000",
+        "impressions": "2860",
+        "clicks": "137",
+        "conversions": 4.68,
+        "conversionsValue": 380.73
+      },
+      "segments": {
+        "date": "2026-11-19"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730022",
+        "id": "21458730022",
+        "name": "Search | Running Shoes Generic",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "60850000",
+        "impressions": "3179",
+        "clicks": "151",
+        "conversions": 3.82,
+        "conversionsValue": 361.23
+      },
+      "segments": {
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730022",
+        "id": "21458730022",
+        "name": "Search | Running Shoes Generic",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "111260000",
+        "impressions": "2858",
+        "clicks": "145",
+        "conversions": 4.64,
+        "conversionsValue": 450.83
+      },
+      "segments": {
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730022",
+        "id": "21458730022",
+        "name": "Search | Running Shoes Generic",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "82180000",
+        "impressions": "2999",
+        "clicks": "133",
+        "conversions": 2.72,
+        "conversionsValue": 236.78
+      },
+      "segments": {
+        "date": "2026-11-22"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730022",
+        "id": "21458730022",
+        "name": "Search | Running Shoes Generic",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "144800000",
+        "impressions": "3390",
+        "clicks": "190",
+        "conversions": 6.2,
+        "conversionsValue": 604.82
+      },
+      "segments": {
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730022",
+        "id": "21458730022",
+        "name": "Search | Running Shoes Generic",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "141680000",
+        "impressions": "3274",
+        "clicks": "166",
+        "conversions": 4.79,
+        "conversionsValue": 445.15
+      },
+      "segments": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730022",
+        "id": "21458730022",
+        "name": "Search | Running Shoes Generic",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "53800000",
+        "impressions": "2171",
+        "clicks": "115",
+        "conversions": 3.1,
+        "conversionsValue": 253.91
+      },
+      "segments": {
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730022",
+        "id": "21458730022",
+        "name": "Search | Running Shoes Generic",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "80930000",
+        "impressions": "2776",
+        "clicks": "129",
+        "conversions": 3.23,
+        "conversionsValue": 312.77
+      },
+      "segments": {
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730022",
+        "id": "21458730022",
+        "name": "Search | Running Shoes Generic",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "115050000",
+        "impressions": "2569",
+        "clicks": "141",
+        "conversions": 3.35,
+        "conversionsValue": 276.29
+      },
+      "segments": {
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730022",
+        "id": "21458730022",
+        "name": "Search | Running Shoes Generic",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "47720000",
+        "impressions": "2039",
+        "clicks": "112",
+        "conversions": 3.84,
+        "conversionsValue": 326.54
+      },
+      "segments": {
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730022",
+        "id": "21458730022",
+        "name": "Search | Running Shoes Generic",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "86380000",
+        "impressions": "2140",
+        "clicks": "119",
+        "conversions": 3.73,
+        "conversionsValue": 365.89
+      },
+      "segments": {
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730023",
+        "id": "21458730023",
+        "name": "Search | Competitors",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "36240000",
+        "impressions": "1204",
+        "clicks": "51",
+        "conversions": 0.63,
+        "conversionsValue": 53.27
+      },
+      "segments": {
+        "date": "2026-11-16"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730023",
+        "id": "21458730023",
+        "name": "Search | Competitors",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "21890000",
+        "impressions": "1117",
+        "clicks": "43",
+        "conversions": 0.73,
+        "conversionsValue": 65.36
+      },
+      "segments": {
+        "date": "2026-11-17"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730023",
+        "id": "21458730023",
+        "name": "Search | Competitors",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "40570000",
+        "impressions": "1171",
+        "clicks": "46",
+        "conversions": 0.79,
+        "conversionsValue": 70.88
+      },
+      "segments": {
+        "date": "2026-11-18"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730023",
+        "id": "21458730023",
+        "name": "Search | Competitors",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "23610000",
+        "impressions": "1167",
+        "clicks": "52",
+        "conversions": 0.53,
+        "conversionsValue": 43.36
+      },
+      "segments": {
+        "date": "2026-11-19"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730023",
+        "id": "21458730023",
+        "name": "Search | Competitors",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "43490000",
+        "impressions": "1693",
+        "clicks": "74",
+        "conversions": 1.44,
+        "conversionsValue": 115.02
+      },
+      "segments": {
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730023",
+        "id": "21458730023",
+        "name": "Search | Competitors",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "46390000",
+        "impressions": "1606",
+        "clicks": "65",
+        "conversions": 0.72,
+        "conversionsValue": 64.54
+      },
+      "segments": {
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730023",
+        "id": "21458730023",
+        "name": "Search | Competitors",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "60210000",
+        "impressions": "1870",
+        "clicks": "75",
+        "conversions": 1.35,
+        "conversionsValue": 116.26
+      },
+      "segments": {
+        "date": "2026-11-22"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730023",
+        "id": "21458730023",
+        "name": "Search | Competitors",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "22720000",
+        "impressions": "1042",
+        "clicks": "37",
+        "conversions": 0.51,
+        "conversionsValue": 43.4
+      },
+      "segments": {
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730023",
+        "id": "21458730023",
+        "name": "Search | Competitors",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "25010000",
+        "impressions": "1349",
+        "clicks": "41",
+        "conversions": 0.61,
+        "conversionsValue": 51.16
+      },
+      "segments": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730023",
+        "id": "21458730023",
+        "name": "Search | Competitors",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "43980000",
+        "impressions": "1370",
+        "clicks": "54",
+        "conversions": 0.92,
+        "conversionsValue": 77.19
+      },
+      "segments": {
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730023",
+        "id": "21458730023",
+        "name": "Search | Competitors",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "47870000",
+        "impressions": "1751",
+        "clicks": "66",
+        "conversions": 1.07,
+        "conversionsValue": 98.58
+      },
+      "segments": {
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730023",
+        "id": "21458730023",
+        "name": "Search | Competitors",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "41390000",
+        "impressions": "1793",
+        "clicks": "67",
+        "conversions": 1.16,
+        "conversionsValue": 94.03
+      },
+      "segments": {
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730023",
+        "id": "21458730023",
+        "name": "Search | Competitors",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "54640000",
+        "impressions": "1872",
+        "clicks": "63",
+        "conversions": 0.81,
+        "conversionsValue": 68.17
+      },
+      "segments": {
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730023",
+        "id": "21458730023",
+        "name": "Search | Competitors",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "45840000",
+        "impressions": "1768",
+        "clicks": "65",
+        "conversions": 0.9,
+        "conversionsValue": 69.29
+      },
+      "segments": {
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730024",
+        "id": "21458730024",
+        "name": "Search | Gym Equipment",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "21760000",
+        "impressions": "1132",
+        "clicks": "43",
+        "conversions": 0.99,
+        "conversionsValue": 115.01
+      },
+      "segments": {
+        "date": "2026-11-16"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730024",
+        "id": "21458730024",
+        "name": "Search | Gym Equipment",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "34440000",
+        "impressions": "1410",
+        "clicks": "64",
+        "conversions": 0.97,
+        "conversionsValue": 126.83
+      },
+      "segments": {
+        "date": "2026-11-17"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730024",
+        "id": "21458730024",
+        "name": "Search | Gym Equipment",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "20510000",
+        "impressions": "887",
+        "clicks": "34",
+        "conversions": 0.7,
+        "conversionsValue": 79.64
+      },
+      "segments": {
+        "date": "2026-11-18"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730024",
+        "id": "21458730024",
+        "name": "Search | Gym Equipment",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "37430000",
+        "impressions": "1287",
+        "clicks": "58",
+        "conversions": 1.33,
+        "conversionsValue": 146.61
+      },
+      "segments": {
+        "date": "2026-11-19"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730024",
+        "id": "21458730024",
+        "name": "Search | Gym Equipment",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "21910000",
+        "impressions": "1026",
+        "clicks": "42",
+        "conversions": 0.91,
+        "conversionsValue": 106.34
+      },
+      "segments": {
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730024",
+        "id": "21458730024",
+        "name": "Search | Gym Equipment",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "36150000",
+        "impressions": "1366",
+        "clicks": "59",
+        "conversions": 1.33,
+        "conversionsValue": 154.2
+      },
+      "segments": {
+        "date": "2026-11-21"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730024",
+        "id": "21458730024",
+        "name": "Search | Gym Equipment",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "25760000",
+        "impressions": "1264",
+        "clicks": "49",
+        "conversions": 0.79,
+        "conversionsValue": 88.97
+      },
+      "segments": {
+        "date": "2026-11-22"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730024",
+        "id": "21458730024",
+        "name": "Search | Gym Equipment",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "37640000",
+        "impressions": "922",
+        "clicks": "43",
+        "conversions": 0.94,
+        "conversionsValue": 105.84
+      },
+      "segments": {
+        "date": "2026-11-23"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730024",
+        "id": "21458730024",
+        "name": "Search | Gym Equipment",
+        "advertisingChannelType": "SEARCH",
+        "status": "ENABLED"
+      },
+      "metrics": {
+        "costMicros": "35430000",
+        "impressions": "1295",
+        "clicks": "51",
+        "conversions": 1.15,
+        "conversionsValue": 140.67
+      },
+      "segments": {
+        "date": "2026-11-24"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730024",
+        "id": "21458730024",
+        "name": "Search | Gym Equipment",
+        "advertisingChannelType": "SEARCH",
+        "status": "PAUSED"
+      },
+      "metrics": {
+        "costMicros": "0",
+        "impressions": "0",
+        "clicks": "0",
+        "conversions": 0,
+        "conversionsValue": 0
+      },
+      "segments": {
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730024",
+        "id": "21458730024",
+        "name": "Search | Gym Equipment",
+        "advertisingChannelType": "SEARCH",
+        "status": "PAUSED"
+      },
+      "metrics": {
+        "costMicros": "0",
+        "impressions": "0",
+        "clicks": "0",
+        "conversions": 0,
+        "conversionsValue": 0
+      },
+      "segments": {
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730024",
+        "id": "21458730024",
+        "name": "Search | Gym Equipment",
+        "advertisingChannelType": "SEARCH",
+        "status": "PAUSED"
+      },
+      "metrics": {
+        "costMicros": "0",
+        "impressions": "0",
+        "clicks": "0",
+        "conversions": 0,
+        "conversionsValue": 0
+      },
+      "segments": {
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730024",
+        "id": "21458730024",
+        "name": "Search | Gym Equipment",
+        "advertisingChannelType": "SEARCH",
+        "status": "PAUSED"
+      },
+      "metrics": {
+        "costMicros": "0",
+        "impressions": "0",
+        "clicks": "0",
+        "conversions": 0,
+        "conversionsValue": 0
+      },
+      "segments": {
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "customer": {
+        "id": "7341982265",
+        "currencyCode": "EUR"
+      },
+      "campaign": {
+        "resourceName": "customers/7341982265/campaigns/21458730024",
+        "id": "21458730024",
+        "name": "Search | Gym Equipment",
+        "advertisingChannelType": "SEARCH",
+        "status": "PAUSED"
+      },
+      "metrics": {
+        "costMicros": "0",
+        "impressions": "0",
+        "clicks": "0",
+        "conversions": 0,
+        "conversionsValue": 0
+      },
+      "segments": {
+        "date": "2026-11-29"
+      }
+    }
+  ],
+  "fieldMask": "customer.id,customer.currencyCode,campaign.resource_name,campaign.id,campaign.name,campaign.advertising_channel_type,campaign.status,metrics.cost_micros,metrics.impressions,metrics.clicks,metrics.conversions,metrics.conversions_value,segments.date"
+}
