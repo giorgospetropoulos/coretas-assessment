@@ -348,6 +348,40 @@ POST /api/plans
 {"detail": [{"field": "country", "message": "Unsupported country 'XX'; supported: CY, DE, ES, FR, GB, GR, IT, NL, US"}]}
 ```
 
+### `POST /api/campaigns`
+
+"Create All": creates the plan's campaign on Google and on Meta (mocked; see [Campaign creation](#campaign-creation-mocked)).
+
+- **Body:** the `plan` object returned by `POST /api/plans`, as is or edited in the preview. It is validated again with the same rules, so an invalid edit returns `422` and nothing is created.
+- **Query:** `simulate_failure` = `none`, `google`, `meta` or `both` (optional, overrides `SIMULATE_FAILURE`).
+- **Response:** `201` with one result per platform. A platform that fails is reported **in the body** (`status: "failed"` and an `error`), because the request itself succeeded and the other platform may have been created.
+
+```
+POST /api/campaigns?simulate_failure=google
+{ ...the plan from POST /api/plans... }
+```
+
+```json
+{
+  "google": {
+    "status": "failed",
+    "campaign_id": "failed-google-67843aa1f1",
+    "campaign_name": "Coretas | Sales | Running Shoes, Sports Bags | GR",
+    "request_body": {"customerId": "1234567890", "mutateOperations": ["..."]},
+    "error": "Simulated Google failure"
+  },
+  "meta": {
+    "status": "created",
+    "campaign_id": "meta-419d2d8bff",
+    "campaign_name": "Coretas | Sales | Running Shoes, Sports Bags | GR",
+    "request_body": {"ad_account_id": "act_1234567890", "campaign": {"...": "..."}, "ad_set": {"...": "..."}, "ad": {"...": "..."}},
+    "error": null
+  }
+}
+```
+
+`request_body` is the full body built for the platform (shortened here), so the preview or a reviewer can see exactly what would be sent. Both campaigns then appear in `GET /api/campaigns` with their status and zero metrics.
+
 ## How the dashboard numbers are calculated
 
 [app/domain/services/reporting_service.py](backend/app/domain/services/reporting_service.py) builds the dashboard report for a date range and a currency:
@@ -491,7 +525,19 @@ One mapper per platform turns the platform-agnostic plan into the request body t
 
 Created campaigns live in the database until the next restart, which re-seeds from the data files.
 
-**Simulating a failure:** set `SIMULATE_FAILURE` in `backend/.env` to `google`, `meta` or `both` (default `none`) and restart. The chosen platform's submit then fails with "Simulated … failure".
+**Simulating a failure.** There are two ways:
+- **Per request, without a restart:** `POST /api/campaigns?simulate_failure=google` (or `meta`, `both`, `none`).
+- **For every request:** set `SIMULATE_FAILURE` in `backend/.env` to `google`, `meta` or `both` (default `none`) and restart. The query parameter overrides this setting.
+
+The chosen platform's submit then fails with "Simulated … failure". For example, with `?simulate_failure=google`:
+
+```
+INFO    creation_service: Google create request: {"customerId": "1234567890", "mutateOperations": [...]}
+WARNING creation_service: Google campaign creation failed: Simulated Google failure
+INFO    creation_service: Meta create request: {"ad_account_id": "act_1234567890", ...}
+```
+
+The Google campaign appears in the dashboard as `failed` and the Meta campaign as `created`.
 
 ## Data problems found
 
