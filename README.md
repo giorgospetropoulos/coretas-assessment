@@ -1,5 +1,7 @@
 # Coretas take-home: unified Google & Meta Ads dashboard
 
+[![CI](https://github.com/giorgospetropoulos/coretas-assessment/actions/workflows/ci.yml/badge.svg)](https://github.com/giorgospetropoulos/coretas-assessment/actions/workflows/ci.yml)
+
 A small version of Coretas:
 
 - **Dashboard:** Google Ads and Meta Ads campaigns side by side.
@@ -199,15 +201,16 @@ The seed tests ([tests/test_seed.py](backend/tests/test_seed.py)) load the **rea
 
 ## Continuous integration
 
-[.github/workflows/ci.yml](.github/workflows/ci.yml) runs on **every push and pull request**, as two parallel jobs on GitHub Actions:
+[.github/workflows/ci.yml](.github/workflows/ci.yml) runs on **every push and pull request**, as three parallel jobs on GitHub Actions:
 
 | Job | Steps |
 |---|---|
 | **Backend** | `uv sync --frozen`, `ruff check`, `ruff format --check`, `pytest` |
 | **Frontend** | `npm ci`, `npm run lint` (oxlint), `npm run build` (TypeScript type check and production build), `npm test` |
+| **Docker images** | `docker compose build`: builds both images as `docker compose up --build` would, so a broken Dockerfile, `nginx.conf` or `compose.yaml` is caught. Nothing is pushed to a registry. |
 
 - **Same versions as local development:** dependencies come from the lock files (`uv.lock`, `package-lock.json`), uv is pinned to the same version, Python from `backend/.python-version`, and Node from `frontend/.nvmrc`. A run that passes locally passes in CI.
-- **Results** appear in the repository's **Actions** tab and as ✓ / ✗ next to each commit and pull request.
+- **Results** appear in the repository's **Actions** tab and as ✓ / ✗ next to each commit and pull request. The **CI badge** at the top of this README shows the latest result on `main`.
 - **One run per branch:** a newer push cancels a run still going for an older one. The workflow only needs read access to the repository.
 
 ## Environment variables

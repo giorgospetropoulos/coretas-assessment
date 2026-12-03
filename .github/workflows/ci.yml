@@ -1,4 +1,5 @@
-# Lint, type check and test the backend and the frontend on every push and pull request.
+# Lint, type check and test the backend and the frontend, and build the Docker images,
+# on every push and pull request.
 # Same locked versions as local development: uv.lock, package-lock.json, .nvmrc.
 name: CI
 
@@ -57,3 +58,12 @@ jobs:
         run: npm run build
       - name: Test
         run: npm test
+
+  docker:
+    name: Docker images (compose build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Builds both images exactly as `docker compose up --build` would; nothing is pushed.
+      - name: Build images
+        run: docker compose build
