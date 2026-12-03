@@ -771,3 +771,32 @@ Found by profiling both files before writing code. Every dropped row is logged a
 | 8 | **Meta `clicks` vs `inline_link_clicks`:** `clicks` counts every interaction (likes, profile clicks…) and is about twice the link clicks | Use `inline_link_clicks`, which compares with Google clicks |
 | 9 | **Meta leads campaigns report no conversion value** (`actions:lead` only) | `conversion_value = null` (not reported, which is different from 0); the dashboard shows conversions instead |
 | 10 | **Zero-impression days:** Meta `Sales \| Kids Sportswear` (11‑27, 11‑28) and the paused Google campaign | CTR = 0 when impressions are 0 |
+
+## What I would do with more time
+
+**Product**
+- **Real platform integrations.** Replace the mocked `_submit()` with the Google Ads and Meta Marketing APIs: OAuth per ad account, real account, page, pixel and lead form IDs instead of placeholders, image upload, and handling each API's validation errors and rate limits.
+- **Keep created campaigns.** They're lost on restart because the database is re-seeded. A real database (Postgres) would keep campaigns and import new daily data incrementally instead of starting over.
+- **Several clients and accounts.** Coretas serves agencies, so campaigns should be grouped by client and ad account, with access control per user.
+- **A platform comparison chart** on the dashboard (an optional extra I didn't get to), e.g. spend and value over time for Google vs Meta.
+- **AI-written plans.** I prototyped this with a small local model (Ollama, `qwen2.5:3b`, no API key), validated with the same rules as the templates plus checks for offers and claims the model invents ("10% off", "free shipping"), with a retry and a fallback to templates. I removed it before submitting: the model added about 5 GB to the Docker setup and took 15–60 seconds per plan on CPU. With more time I'd use a hosted model behind an optional API key, keeping the same validation and fallback.
+
+**Engineering**
+- **Browser end-to-end tests** (e.g. Playwright) covering the full flow: dashboard numbers, create a plan, edit it, create the campaigns, see them in the table.
+- **Exchange rates that refresh** during the day (they're loaded once at startup) and a cache that survives restarts.
+- **Operations:** structured logs, error tracking, and a database migration tool once the schema evolves.
+
+## How I used AI tools
+
+I used **Claude Code** (Anthropic's coding assistant) throughout, as a pair programmer. I made the decisions and reviewed and committed every change myself.
+
+- **Discussing before building.** For each phase I discussed the options with it first: the architecture, money handling, the API design, the frontend stack, Docker and CI. I chose between the options it laid out. Several design rules are mine and were applied across the code:
+  - **three backend layers** (HTTP, domain services, repositories), with repositories doing database work only
+  - **money as integer cents** everywhere
+  - **all configuration required**, with no defaults in code
+  - **one file per type** on the frontend
+  - **the HTTP schemas split per endpoint**
+- **Plans, then small commits.** For every phase it wrote a plan that I reviewed and changed before approving. Each plan was implemented in small parts, and I stopped after each part to review the diff and commit it myself, so the history reflects reviewed steps.
+- **Checking its work.** It profiled the data files before any code was written, which found the problems listed in [Data problems found](#data-problems-found). It also verified numbers against the source files, ran end-to-end checks against the running app, and reviewed the code for bugs, which led to the four fixes in the final commits. It also made mistakes, for example a GitHub Action version tag that doesn't exist; CI caught it and we fixed it.
+
+I can explain and change any part of the code.
