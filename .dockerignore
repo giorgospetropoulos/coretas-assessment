@@ -1,0 +1,10 @@
+# Both images are built from the repository root; keep local artefacts out of the build.
+.git
+**/node_modules
+**/.venv
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/*.db
+**/.env

@@ -8,6 +8,20 @@ A small version of Coretas:
 
 Ad platforms are mocked and there is no OAuth, so the app runs fully locally.
 
+## Quick start
+
+Needs Python 3.11+ with [uv](https://docs.astral.sh/uv/getting-started/installation/), and Node.js 26 LTS. Run each part in its own terminal:
+
+```bash
+# Terminal 1: backend API on http://localhost:8000
+cd backend && uv sync && cp .env.example .env && uv run uvicorn app.main:app --reload
+
+# Terminal 2: frontend on http://localhost:5173
+cd frontend && npm install && npm run dev
+```
+
+Open **http://localhost:5173**. The provided data covers 2026‑11‑16 to 2026‑11‑29, so pick that period (or 23–29 Nov, the last 7 days of data) in the date range to see all of it; the default range is the last 7 days up to today. Details are in [Setup and run](#setup-and-run).
+
 ## Project structure
 
 ```
@@ -95,6 +109,19 @@ INFO app.domain.services.fx_service: FX rates loaded from ECB: 17 days (2026-11-
 Without internet access, the last line is instead a warning that the fixed fallback rate is used.
 
 If a data file is missing, startup stops with an error naming the path. Restarting the server always gives the same 280 rows. With `--reload`, saving a file restarts the server, so the database is re-seeded each time.
+
+## Run with Docker
+
+### Images
+
+- **Backend** ([backend/Dockerfile](backend/Dockerfile)), built from the repository root because it needs `data/`:
+  - `python:3.11-slim`, with the same `uv` version as local development.
+  - Dependencies are installed with `uv sync --frozen --no-dev`: exactly the versions in `uv.lock`, without test or lint tools, in a cached layer.
+  - The **data files are copied into the image**, so it is self-contained.
+  - It runs `uvicorn` on port 8000 as a **non-root user**. The SQLite file is created inside the container, in `/app/var`, and re-seeded on every start, so no volume is needed.
+  - Settings come from the environment, like local development (see [Environment variables](#environment-variables)). Inside the container, `DATA_DIR=/app/data` and `DATABASE_PATH=/app/var/coretas.db`.
+
+[.dockerignore](.dockerignore) keeps local artefacts (`node_modules`, `.venv`, `dist`, caches, `*.db`, `.env`) out of the images.
 
 ## Tests and lint
 
@@ -199,6 +226,16 @@ The primary key `(platform, campaign_id, date)` makes a duplicate day for the sa
 - **The default dashboard range is the last 7 days up to today**, not the last 7 days of data. The provided data ends on 2026‑11‑29, so the default view shows fewer days of data, or none, depending on when the app is run. Any range can be selected with `start` and `end`.
 - **The report currency is chosen per request** (`EUR` or `USD`, defaulting to `DEFAULT_CURRENCY`). Every amount in the response is in that currency, so sorting and totals compare like with like.
 - **Money crosses the API as decimal amounts.** Cents are converted to and from 2-decimal numbers only in the HTTP request and response models ([app/http/schemas/](backend/app/http/schemas/), one module per endpoint group, with the shared `Money` type in [money.py](backend/app/http/schemas/money.py)), as the brief defines spend.
+- **Frontend: React + TypeScript with antd.** antd provides what the dashboard needs out of the box:
+  - a table with column sorters and a summary (totals) row
+  - a modal with steps, forms with validation and character counters
+  - a date range picker, slider and tags
+
+  That keeps the frontend code about the app, not about building widgets. The trade-off is a larger bundle (about 170 kB gzipped), which is fine for an internal dashboard.
+- **TanStack Query for server data.** Results are cached per filter combination (the filters are part of the query key). Loading and error states come built in, and one call after "Create All" refreshes the table and the insights. UI state (filters, modal step) stays in plain React state.
+- **The backend does the numbers, the frontend displays them.** Filters, currency conversion and totals are computed by the API; the frontend only formats them and sorts rows. The numbers on screen therefore come from the same tested code as the API, and the totals row always matches the filtered table. The one calculation repeated in the frontend is the budget split's live preview, which mirrors the backend in integer cents and is validated by the backend again on create.
+- **The Vite dev server proxies `/api` to the backend**, so the browser sees a single origin and the backend needs no CORS configuration. In production, the same would be done by serving both behind one host (reverse proxy).
+- **Types in their own files.** The frontend's API types ([frontend/src/api/types/](frontend/src/api/types/)) mirror the backend's schemas one-to-one, and component prop types live in [frontend/src/components/types/](frontend/src/components/types/), one file per type.
 
 ## How source data is normalized
 
@@ -614,8 +651,16 @@ One mapper per platform turns the platform-agnostic plan into the request body t
 2. **Submit** it. This is mocked by `_submit()`, the one place a real API call would go: it logs the full request body and returns a mock campaign ID (`google-3f9a1c…`, `meta-8b2e47…`).
 3. **Store** the campaign in the database, so it appears in the dashboard:
    - status `created`, with zero metrics and today's date
-   - type `pmax` on Google, and `sales` or `leads` on Meta
+   - type `pmax` on Google, and `sales` or `leads` on Meta (see the note below)
    - currency EUR
+
+**Why every created Google campaign has type `pmax`, whatever the objective.** In the unified schema, `campaign_type` means a different thing on each platform, following the source data:
+- **On Google it is the channel:** `advertisingChannelType`, either `PERFORMANCE_MAX` → `pmax` or `SEARCH` → `search`.
+- **On Meta it is the objective:** `OUTCOME_SALES` → `sales` or `OUTCOME_LEADS` → `leads`.
+
+The brief asks for a Performance Max campaign on Google, so every created Google campaign is `pmax`, for Sales and for Leads alike. Its objective is in the **bidding strategy** instead: `maximizeConversionValue` for Sales, `maximizeConversions` for Leads (visible in the request body). It is also in the campaign name, e.g. `Coretas | Leads | Running Shoes | GR`.
+
+As a consequence, the dashboard's "Campaign type = Leads" filter shows Meta campaigns only; the Google half of a leads plan is listed under `pmax`. The same is true for the imported Google campaigns, which are only ever `pmax` or `search`.
 
 **One platform failing never blocks the other.** Any error on one platform (a rejected request, or even a bug in its mapper) is caught for that platform only:
 - its campaign is stored with status **`failed`** and a local ID (`failed-google-…`)
