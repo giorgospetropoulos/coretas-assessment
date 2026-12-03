@@ -10,7 +10,15 @@ Ad platforms are mocked and there is no OAuth, so the app runs fully locally.
 
 ## Quick start
 
-Needs Python 3.11+ with [uv](https://docs.astral.sh/uv/getting-started/installation/), and Node.js 26 LTS. Run each part in its own terminal:
+**With Docker** (only Docker with Compose needed):
+
+```bash
+docker compose up --build
+```
+
+Open **http://localhost:8080** (API docs: http://localhost:8000/docs). See [Run with Docker](#run-with-docker).
+
+**Without Docker** (needs Python 3.11+ with [uv](https://docs.astral.sh/uv/getting-started/installation/), and Node.js 26 LTS). Run each part in its own terminal:
 
 ```bash
 # Terminal 1: backend API on http://localhost:8000
@@ -20,7 +28,9 @@ cd backend && uv sync && cp .env.example .env && uv run uvicorn app.main:app --r
 cd frontend && npm install && npm run dev
 ```
 
-Open **http://localhost:5173**. The provided data covers 2026‑11‑16 to 2026‑11‑29, so pick that period (or 23–29 Nov, the last 7 days of data) in the date range to see all of it; the default range is the last 7 days up to today. Details are in [Setup and run](#setup-and-run).
+Open **http://localhost:5173**. Details are in [Setup and run](#setup-and-run).
+
+**Seeing the data:** the provided data covers 2026‑11‑16 to 2026‑11‑29, while the dashboard's default range is the last 7 days up to today. Pick that period (or 23–29 Nov, the last 7 days of data) in the date range to see all of it.
 
 ## Project structure
 
@@ -111,6 +121,31 @@ Without internet access, the last line is instead a warning that the fixed fallb
 If a data file is missing, startup stops with an error naming the path. Restarting the server always gives the same 280 rows. With `--reload`, saving a file restarts the server, so the database is re-seeded each time.
 
 ## Run with Docker
+
+```bash
+docker compose up --build      # build both images and start; add -d to run in the background
+docker compose down            # stop and remove the containers
+```
+
+- **App:** http://localhost:8080
+- **API and its docs:** http://localhost:8000/docs
+
+[compose.yaml](compose.yaml) runs two containers:
+
+```
+browser ──► :8080  frontend (nginx)
+                   ├── /          built React app (static files)
+                   └── /api/...  ──► backend (FastAPI, :8000) ──► SQLite inside the container
+                                                       └──► ECB rates (Frankfurter API, internet)
+```
+
+- **Start order:** the backend has a health check (`/api/health`), and the frontend starts once the backend is healthy. On start the backend seeds the database and loads the exchange rates, as in local development; `docker compose logs backend` shows it.
+- **Configuration with zero setup:** the backend reads [backend/.env.example](backend/.env.example) as its defaults, then `backend/.env` **if it exists**, which overrides them. For example, `SIMULATE_FAILURE=meta` in `backend/.env` makes every Meta creation fail. Run `docker compose up` again after changing it. The paths inside the container (`DATA_DIR`, `DATABASE_PATH`) are set by Compose.
+- **Ports:** if 8080 or 8000 are taken (e.g. by the local dev backend on 8000), choose others: `APP_PORT=8090 API_PORT=8091 docker compose up --build`.
+- **After code changes,** rebuild with `--build`. Created campaigns are lost when the backend container restarts, as in local development, because the database is re-seeded.
+- **Exchange rates** need internet access from the container. Without it, the backend uses `FX_FALLBACK_USD_EUR` and the dashboard shows a "fixed FX rate" tag.
+- **"Today"** (the default date range) is the container's date, which is UTC.
+- **Troubleshooting:** Compose builds images with Docker's `buildx` plugin. If `docker compose up --build` fails with `fork/exec …/docker-buildx: no such file or directory`, the plugin is missing or a leftover link points to an old Docker Desktop install. Reinstall it (e.g. `docker-buildx-plugin`), or remove the broken link from `/usr/local/lib/docker/cli-plugins/`.
 
 ### Images
 
@@ -244,6 +279,11 @@ The primary key `(platform, campaign_id, date)` makes a duplicate day for the sa
 - **TanStack Query for server data.** Results are cached per filter combination (the filters are part of the query key). Loading and error states come built in, and one call after "Create All" refreshes the table and the insights. UI state (filters, modal step) stays in plain React state.
 - **The backend does the numbers, the frontend displays them.** Filters, currency conversion and totals are computed by the API; the frontend only formats them and sorts rows. The numbers on screen therefore come from the same tested code as the API, and the totals row always matches the filtered table. The one calculation repeated in the frontend is the budget split's live preview, which mirrors the backend in integer cents and is validated by the backend again on create.
 - **The Vite dev server proxies `/api` to the backend**, so the browser sees a single origin and the backend needs no CORS configuration. In production, the same would be done by serving both behind one host (reverse proxy).
+- **Docker Compose for a one-command run.**
+  - nginx serves the production build and proxies `/api` to the backend, so the browser sees one origin, as in development with Vite's proxy.
+  - The data files are baked into the backend image, so it is self-contained.
+  - There is no database volume, because the database is re-seeded on every start anyway.
+  - Configuration defaults come from `.env.example`, so it works with no setup, and `backend/.env` can override them.
 - **Types in their own files.** The frontend's API types ([frontend/src/api/types/](frontend/src/api/types/)) mirror the backend's schemas one-to-one, and component prop types live in [frontend/src/components/types/](frontend/src/components/types/), one file per type.
 
 ## How source data is normalized

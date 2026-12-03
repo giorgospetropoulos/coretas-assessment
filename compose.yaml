@@ -1,0 +1,40 @@
+# The whole app: docker compose up --build
+#   app (nginx + built frontend): http://localhost:8080
+#   API (FastAPI, docs at /docs):  http://localhost:8000
+# Host ports can be changed, e.g. APP_PORT=8090 API_PORT=8091 docker compose up --build
+name: coretas
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - path: backend/.env.example # defaults: works with zero setup
+      - path: backend/.env # optional overrides, e.g. SIMULATE_FAILURE=meta
+        required: false
+    environment: # paths inside the container; take precedence over the env files
+      DATA_DIR: /app/data
+      DATABASE_PATH: /app/var/coretas.db
+    ports:
+      - "${API_PORT:-8000}:8000"
+    healthcheck: # python is in the image, so no curl is needed
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "${APP_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy # nginx starts once the API answers
