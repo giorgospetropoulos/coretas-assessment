@@ -25,6 +25,8 @@ PLAN_CURRENCY = "EUR"
 HEADLINE_MAX_LENGTH = 30
 DESCRIPTION_MAX_LENGTH = 90
 KEYWORD_MAX_LENGTH = 80  # Google Ads keyword limit
+CATEGORY_MAX_LENGTH = 50
+PRIMARY_TEXT_MAX_LENGTH = 500
 MIN_HEADLINES, MAX_HEADLINES = 3, 5
 DESCRIPTIONS = 2
 MAX_KEYWORDS = 20
@@ -44,7 +46,13 @@ SUPPORTED_COUNTRIES: dict[str, int] = {
     "US": 2840,
 }
 
-Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+Category = Annotated[
+    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=CATEGORY_MAX_LENGTH)
+]
+PrimaryText = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=PRIMARY_TEXT_MAX_LENGTH),
+]
 Headline = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=HEADLINE_MAX_LENGTH)
 ]
@@ -105,7 +113,7 @@ class PlanInput(_Model):
 
     objective: Objective
     daily_budget: int = Field(gt=0, description="cents")
-    product_categories: list[Text] = Field(min_length=1, max_length=MAX_CATEGORIES)
+    product_categories: list[Category] = Field(min_length=1, max_length=MAX_CATEGORIES)
     country: str = "GR"
     # Percent of the daily budget for Google; Meta gets the rest. None = objective default.
     google_share: int | None = Field(default=None, ge=1, le=99)
@@ -124,7 +132,7 @@ class PlanInput(_Model):
 class Creative(_Model):
     headlines: list[Headline] = Field(min_length=MIN_HEADLINES, max_length=MAX_HEADLINES)
     descriptions: list[Description] = Field(min_length=DESCRIPTIONS, max_length=DESCRIPTIONS)
-    primary_text: Text
+    primary_text: PrimaryText
 
 
 class BudgetSplit(_Model):
@@ -138,7 +146,7 @@ class MediaPlan(_Model):
     objective: Objective
     daily_budget: int = Field(gt=0, description="cents")
     geo: list[str] = Field(min_length=1)
-    product_categories: list[Text] = Field(min_length=1, max_length=MAX_CATEGORIES)
+    product_categories: list[Category] = Field(min_length=1, max_length=MAX_CATEGORIES)
     budget_split: BudgetSplit
     creative: Creative
     keywords: list[Keyword] = Field(min_length=1, max_length=MAX_KEYWORDS)

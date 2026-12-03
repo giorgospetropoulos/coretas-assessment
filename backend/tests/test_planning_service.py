@@ -106,3 +106,13 @@ def test_duplicate_keywords_are_removed():
 def test_generated_plan_always_passes_validation(objective):
     plan = make_plan(objective=objective)
     assert parse_media_plan(plan.model_dump()) == plan
+
+
+def test_ten_long_categories_still_give_a_valid_plan_with_a_generic_primary_text():
+    categories = [f"{i} " + "x" * 47 for i in range(10)]  # 10 categories of 50 characters
+    plan = make_plan(product_categories=categories)
+
+    assert parse_media_plan(plan.model_dump()) == plan
+    assert plan.creative.primary_text == (
+        "Find what you need for every day. Shop the collection online today."
+    )

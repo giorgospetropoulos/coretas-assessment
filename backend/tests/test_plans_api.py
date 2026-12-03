@@ -102,3 +102,17 @@ def test_budget_too_small_to_split_explains_the_problem(client):
 
     assert response.status_code == 422
     assert "leaves a platform with nothing" in response.json()["detail"][0]["message"]
+
+
+def test_a_long_category_name_is_rejected_with_its_field(client):
+    response = post_plan(client, product_categories=["running shoes", "x" * 60])
+
+    assert response.status_code == 422
+    [error] = response.json()["detail"]
+    assert error["field"] == "product_categories.1"
+    assert "at most 50 characters" in error["message"]
+
+
+def test_an_oversized_request_is_rejected_before_any_work(client):
+    assert post_plan(client, product_categories=["shoes"] * 51).status_code == 422
+    assert post_plan(client, product_categories=["x" * 1001]).status_code == 422

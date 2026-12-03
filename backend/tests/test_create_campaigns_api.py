@@ -124,12 +124,17 @@ def unsupported_country(plan):
     plan["geo"] = ["XX"]
 
 
+def long_primary_text(plan):
+    plan["creative"]["primary_text"] = "x" * 501
+
+
 @pytest.mark.parametrize(
     ("edit", "field"),
     [
         (long_headline, "creative.headlines.0"),
         (split_not_adding_up, "plan"),
         (unsupported_country, "geo"),
+        (long_primary_text, "creative.primary_text"),
     ],
 )
 def test_an_invalid_edited_plan_is_rejected_and_nothing_is_created(client, edit, field):
@@ -151,6 +156,10 @@ def missing_creative(plan):
     del plan["creative"]
 
 
+def too_many_keywords(plan):
+    plan["keywords"] = ["shoes"] * 51
+
+
 def unchanged(plan):
     pass
 
@@ -161,6 +170,7 @@ def unchanged(plan):
         ({"simulate_failure": "sometimes"}, unchanged),
         ({}, three_decimal_budget),
         ({}, missing_creative),
+        ({}, too_many_keywords),
     ],
 )
 def test_malformed_requests_are_rejected(client, params, edit):

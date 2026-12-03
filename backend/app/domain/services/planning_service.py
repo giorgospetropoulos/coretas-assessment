@@ -15,6 +15,7 @@ from app.domain.plan import (
     MAX_HEADLINES,
     MAX_KEYWORDS,
     MIN_HEADLINES,
+    PRIMARY_TEXT_MAX_LENGTH,
     BudgetSplit,
     MediaPlan,
     Objective,
@@ -60,6 +61,11 @@ PRIMARY_TEXT: dict[Objective, str] = {
     "sales": "Find the best {categories}. Shop the collection online today.",
     "leads": "Interested in {categories}? Sign up to get exclusive offers and updates.",
 }
+# Used when the text above, with every category in it, would be too long.
+GENERIC_PRIMARY_TEXT: dict[Objective, str] = {
+    "sales": "Find what you need for every day. Shop the collection online today.",
+    "leads": "Want to hear what's new? Sign up for news and updates.",
+}
 KEYWORD_TEMPLATES = ["{category}", "buy {category}", "{category} online", "best {category}"]
 
 
@@ -80,7 +86,7 @@ def generate_plan(plan_input: PlanInput) -> MediaPlan:
             "creative": {
                 "headlines": _headlines(objective, categories),
                 "descriptions": _descriptions(objective, categories),
-                "primary_text": PRIMARY_TEXT[objective].format(categories=_join(categories)),
+                "primary_text": _primary_text(objective, categories),
             },
             "keywords": _keywords(categories),
         }
@@ -129,6 +135,11 @@ def _descriptions(objective: Objective, categories: list[str]) -> list[str]:
         text = template.format(categories=joined)
         descriptions.append(text if len(text) <= DESCRIPTION_MAX_LENGTH else fallback)
     return descriptions[:DESCRIPTIONS]
+
+
+def _primary_text(objective: Objective, categories: list[str]) -> str:
+    text = PRIMARY_TEXT[objective].format(categories=_join(categories))
+    return text if len(text) <= PRIMARY_TEXT_MAX_LENGTH else GENERIC_PRIMARY_TEXT[objective]
 
 
 def _keywords(categories: list[str]) -> list[str]:

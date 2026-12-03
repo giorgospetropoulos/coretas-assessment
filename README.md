@@ -432,7 +432,7 @@ Generates a media plan to preview (see [Media plan](#media-plan)). Nothing is cr
 |---|---|---|
 | `objective` | `sales`, `leads` | required |
 | `daily_budget` | EUR, more than 0, at most 2 decimals | required |
-| `product_categories` | list of strings, 1–10 | required |
+| `product_categories` | list of strings, 1–10, each at most 50 characters | required |
 | `country` | 2-letter code (CY, DE, ES, FR, GB, GR, IT, NL, US) | `GR` |
 | `google_share` | whole percent 1–99 for Google; Meta gets the rest | Sales 60, Leads 50 |
 
@@ -654,7 +654,7 @@ The low-value rule points at the campaigns that actually cause the problem, comp
 |---|---|
 | Objective | `sales` or `leads` |
 | Daily budget | EUR, more than 0, at most 2 decimals |
-| Product categories | 1–10, duplicates (ignoring case) removed |
+| Product categories | 1–10, each at most 50 characters; duplicates (ignoring case) removed |
 | Country | Optional, default `GR`. Supported: CY, DE, ES, FR, GB, GR, IT, NL, US |
 | Google share | Optional, **1–99%** of the daily budget for Google; Meta gets the rest |
 
@@ -667,7 +667,7 @@ The split is computed in cents (Google's share rounded half up, Meta gets the re
 **How the plan is generated: rules and templates, no LLM.** The app must run without an API key, and templates are deterministic and easy to test.
 - **Headlines:** templates per objective ("Shop {Category}", "{Category} Deals", …) filled with each category. Any over 30 characters are dropped and the first 3–5 kept. Generic headlines fill in when the categories are too long.
 - **Descriptions:** two templates that mention the categories. A generic fallback replaces any that would exceed 90 characters.
-- **Primary text:** one sentence per objective.
+- **Primary text:** one sentence per objective, mentioning the categories. A generic sentence replaces it if it would exceed 500 characters (many long categories).
 - **Keywords:** for each category: `{category}`, `buy {category}`, `{category} online`, `best {category}`. Up to 20, without duplicates.
 
 **When an LLM is integrated** (a planned `LLM_PROVIDER` option), it should propose the creative and **its own budget split** as the default. The split stays configurable: a Google share chosen by the user always overrides the LLM's proposal. Its output would go through the same validation, with one retry and then a fall back to these rules.
@@ -675,11 +675,14 @@ The split is computed in cents (Google's share rounded half up, Meta gets the re
 **Validation** ([plan.py](backend/app/domain/plan.py), Pydantic). Every plan is validated, both when it is generated and again when an edited plan is sent back to create campaigns:
 - 3–5 headlines, each at most 30 characters
 - exactly 2 descriptions, each at most 90 characters
+- primary text of at most 500 characters
 - `budget_split` adds up exactly to `daily_budget`, with more than 0 for each platform
-- at least one supported country, one category and one keyword (keywords at most 80 characters, Google's limit)
+- at least one supported country, 1–10 categories of at most 50 characters, and 1–20 keywords (keywords at most 80 characters, Google's limit)
 - unknown fields are rejected
 
 Errors name the field, e.g. `creative.headlines.2: String should have at most 30 characters`.
+
+**Request size caps.** Before any of this, the API rejects oversized requests (`422`): any list longer than 50 items or any text longer than 1,000 characters ([schemas/plans.py](backend/app/http/schemas/plans.py)). These caps are deliberately generous; they only bound what a request can contain (and what gets stored in campaign names and written to the logs). The real limits above stay in the domain.
 
 ## Platform mapping
 

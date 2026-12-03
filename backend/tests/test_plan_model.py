@@ -137,3 +137,25 @@ def test_long_campaign_name_is_truncated():
     name = campaign_name(plan)
     assert len(name) == 120
     assert name.endswith("…")
+
+
+def test_category_names_are_limited_to_50_characters():
+    assert parse_media_plan(plan_data(product_categories=["x" * 50]))
+    assert fields_in_error(plan_data(product_categories=["ok", "x" * 51])) == [
+        "product_categories.1"
+    ]
+
+
+def test_primary_text_is_limited_to_500_characters():
+    assert parse_media_plan(plan_data(creative=creative(primary_text="x" * 500)))
+    assert fields_in_error(plan_data(creative=creative(primary_text="x" * 501))) == [
+        "creative.primary_text"
+    ]
+
+
+def test_plan_input_rejects_a_long_category_name():
+    with pytest.raises(PlanValidationError) as info:
+        parse_plan_input(
+            {"objective": "sales", "daily_budget": 5000, "product_categories": ["x" * 51]}
+        )
+    assert [e["field"] for e in info.value.errors] == ["product_categories.0"]
