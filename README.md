@@ -10,6 +10,25 @@ A small version of Coretas:
 
 Ad platforms are mocked and there is no OAuth, so the app runs fully locally.
 
+## Contents
+
+- [Quick start](#quick-start)
+- [Key decisions at a glance](#key-decisions-at-a-glance)
+- [Project structure](#project-structure)
+- [Setup and run](#setup-and-run) · [Run with Docker](#run-with-docker) · [Tests and lint](#tests-and-lint) · [Continuous integration](#continuous-integration) · [Environment variables](#environment-variables)
+- [Database](#database)
+- [What is real and what is mocked](#what-is-real-and-what-is-mocked)
+- [Decisions and trade-offs](#decisions-and-trade-offs)
+- [How source data is normalized](#how-source-data-is-normalized)
+- [API](#api): [`GET /api/campaigns`](#get-apicampaigns) · [`GET /api/insights`](#get-apiinsights) · [`POST /api/plans`](#post-apiplans) · [`POST /api/campaigns`](#post-apicampaigns)
+- [Frontend](#frontend): [Dashboard](#dashboard) · [Create Campaigns](#create-campaigns)
+- [How the dashboard numbers are calculated](#how-the-dashboard-numbers-are-calculated)
+- [Performance insights](#performance-insights)
+- [Media plan](#media-plan) · [Platform mapping](#platform-mapping) · [Campaign creation (mocked)](#campaign-creation-mocked)
+- [Data problems found](#data-problems-found)
+- [What I would do with more time](#what-i-would-do-with-more-time)
+- [How I used AI tools](#how-i-used-ai-tools)
+
 ## Quick start
 
 **With Docker** (only Docker with Compose needed):
@@ -33,6 +52,24 @@ cd frontend && npm install && npm run dev
 Open **http://localhost:5173**. Details are in [Setup and run](#setup-and-run).
 
 **Seeing the data:** the provided data covers 2026‑11‑16 to 2026‑11‑29. The dashboard opens on the last 7 days of data (23–29 Nov); pick another range to see the rest.
+
+## Key decisions at a glance
+
+Each point is explained further down; the link goes to the details.
+
+| Area | Decision |
+|---|---|
+| **Backend structure** | Layers `http → domain → repositories / integrations`. Business logic is plain Python, tested without a server or database. [Details](#project-structure) |
+| **Unified schema** | Kept exactly as the brief defines it: one table, one row per campaign per day. The database is wiped and re-seeded from the data files on every start. [Details](#database) |
+| **Money** | Always integer cents inside the app; decimal amounts only at the API boundary. No float rounding errors in totals. [Details](#decisions-and-trade-offs) |
+| **Clicks and CTR** | Meta clicks are `inline_link_clicks` (comparable to Google clicks). CTR is computed by us as clicks / impressions, never taken from the source. [Details](#decisions-and-trade-offs) |
+| **Missing values** | `conversion_value` is `null` when a platform doesn't report it (Meta leads), not 0. The dashboard then shows conversions, and the totals row sums money only. [Details](#how-the-dashboard-numbers-are-calculated) |
+| **Currency** | Campaigns keep their own currency. Reports are in EUR or USD, converted per day at the ECB rate (Frankfurter API, no key), with a fixed fallback rate offline. [Details](#decisions-and-trade-offs) |
+| **Default date range** | The last 7 days of data, found by querying the database, not hardcoded. [Details](#decisions-and-trade-offs) |
+| **Insights** | The brief's low-CTR rule, plus a per-campaign low-value rule instead of the brief's platform-efficiency example. [Details](#performance-insights) |
+| **Media plan** | Rules and templates, no LLM, so it runs without an API key. The budget split is adjustable (default Sales 60/40, Leads 50/50) and every plan is validated, again after editing. [Details](#media-plan) |
+| **Campaign creation** | One mapper per platform builds the real request body; only the API call is mocked. One platform failing never blocks the other, and a failure can be simulated per request. [Details](#campaign-creation-mocked) |
+| **Configuration** | Every setting is required in `.env`; there are no hidden defaults in code. [Details](#environment-variables) |
 
 ## Project structure
 
@@ -266,7 +303,7 @@ The primary key `(platform, campaign_id, date)` makes a duplicate day for the sa
   - **Why:** floats are binary approximations (`0.1 + 0.2 == 0.30000000000000004`). Summing hundreds of rows, and multiplying by exchange rates, makes those errors grow into totals that are off by a cent. Integer sums are exact.
   - **Where it lives:** [app/domain/money.py](backend/app/domain/money.py) holds the only conversions: `to_cents`, `micros_to_cents` and `cents_to_decimal`.
   - **Where rounding happens:** source values are parsed through `Decimal`, never float arithmetic, so the conversion is exact. A value with more precision than cents is rejected rather than silently rounded. Every provided amount has at most 2 decimals, and Google's `costMicros` is always a multiple of 10,000. Currency conversion rounds once per day.
-  - **Where decimals come back:** the brief defines spend as a decimal amount, so the API turns cents back into decimal amounts at the HTTP boundary. The field names stay exactly as in the unified schema; only the internal unit differs.
+  - **Where decimals come back:** the brief defines spend as a decimal amount, so cents are converted to and from 2-decimal numbers only in the HTTP request and response models ([app/http/schemas/](backend/app/http/schemas/), shared `Money` type in [money.py](backend/app/http/schemas/money.py)). The field names stay exactly as in the unified schema; only the internal unit differs.
   - `ctr` (a ratio) and `conversions` (Google reports fractional conversions such as `3.42`) are not money and stay as floats.
 - **The database is wiped and re-seeded on every startup.** The source files are the single source of truth, and every run starts from a known state. The trade-off is that campaigns created through the app don't survive a restart.
 - **All configuration is required.** There are no hidden defaults in code: every value is visible in `.env.example`.
@@ -274,7 +311,7 @@ The primary key `(platform, campaign_id, date)` makes a duplicate day for the sa
 - **uv** for dependency management. One `uv sync` gives the exact locked environment from `uv.lock`.
 - **`httpx2` for the test client** (dev only). The installed Starlette version deprecates its `httpx` fallback for `TestClient` and recommends `httpx2`. The app itself uses `httpx` for outgoing calls.
 - **Meta clicks are `inline_link_clicks`, not `clicks`.** Meta's `clicks` counts every interaction with the ad: likes, comments, shares, profile clicks and expanding the text. Link clicks (clicks that lead to the advertiser's destination) are the comparable metric to Google's clicks. Using all clicks would roughly double Meta's CTR (1.83% vs 0.95% over the last 7 days of data) and make the platform comparison misleading.
-- **CTR is calculated by us, never taken from the source.** CTR = clicks / impressions, stored as a ratio (`0.0204` = 2.04%), and 0 when impressions are 0. Meta's own `ctr` column is ignored: it is a percentage and based on all clicks. Aggregated CTR (per campaign, totals row) is always total clicks / total impressions, never an average of daily CTRs.
+- **CTR is calculated by us, never taken from the source.** CTR = clicks / impressions, stored as a ratio (`0.0204` = 2.04%), and 0 when impressions are 0. Meta's own `ctr` column is ignored: it is a percentage and based on all clicks.
 - **Bad source rows are skipped and reported, not fatal.** A record that can't be normalized (unknown campaign type or status, unparsable number or date, money with more precision than cents) is dropped and recorded as a data issue with its location, so one bad row doesn't stop the whole load.
 - **Real exchange rates, no API key, held in memory.** USD campaigns keep their own currency in the database. Conversion uses the European Central Bank's daily reference rates from the free [Frankfurter](https://frankfurter.dev) API.
   - **When rates are loaded:** once at startup, for every day from the first day of data up to today, into an in-memory dictionary ([fx_service.py](backend/app/domain/services/fx_service.py)). Requests never call the API.
@@ -285,22 +322,16 @@ The primary key `(platform, campaign_id, date)` makes a duplicate day for the sa
   - **HTTP lives in its own layer:** [frankfurter_client.py](backend/app/integrations/frankfurter_client.py) in `integrations/`. Tests replace it with a fake and never reach the internet.
 - **The default dashboard range is the last 7 days of data**, as the brief asks, not the last 7 days up to today. The end date is not hardcoded: on each request the backend asks the database for the latest day on which any campaign had impressions or spend, and the range is the 7 days ending on it (23–29 Nov for the provided data). Campaigns created from a media plan are dated today with zero metrics, so they don't move the range; they are still listed, since the dashboard lists every campaign. With an empty database the range ends today. Any range can be selected with `start` and `end`.
 - **The report currency is chosen per request** (`EUR` or `USD`, defaulting to `DEFAULT_CURRENCY`). Every amount in the response is in that currency, so sorting and totals compare like with like.
-- **Money crosses the API as decimal amounts.** Cents are converted to and from 2-decimal numbers only in the HTTP request and response models ([app/http/schemas/](backend/app/http/schemas/), one module per endpoint group, with the shared `Money` type in [money.py](backend/app/http/schemas/money.py)), as the brief defines spend.
 - **Frontend: React + TypeScript with antd.** antd provides what the dashboard needs out of the box:
   - a table with column sorters and a summary (totals) row
   - a modal with steps, forms with validation and character counters
   - a date range picker, slider and tags
 
   That keeps the frontend code about the app, not about building widgets. The trade-off is a larger bundle (about 390 kB gzipped, mostly antd), which is fine for an internal dashboard. With more time, the Create Campaigns modal could be loaded on demand to shrink the first load.
-- **TanStack Query for server data.** Results are cached per filter combination (the filters are part of the query key). Loading and error states come built in, and one call after "Create All" refreshes the table and the insights. UI state (filters, modal step) stays in plain React state.
-- **The backend does the numbers, the frontend displays them.** Filters, currency conversion and totals are computed by the API; the frontend only formats them and sorts rows. The numbers on screen therefore come from the same tested code as the API, and the totals row always matches the filtered table. The one calculation repeated in the frontend is the budget split's live preview, which mirrors the backend in integer cents and is validated by the backend again on create.
-- **The Vite dev server proxies `/api` to the backend**, so the browser sees a single origin and the backend needs no CORS configuration. In production, the same would be done by serving both behind one host (reverse proxy).
-- **Docker Compose for a one-command run.**
-  - nginx serves the production build and proxies `/api` to the backend, so the browser sees one origin, as in development with Vite's proxy.
-  - The data files are baked into the backend image, so it is self-contained.
-  - There is no database volume, because the database is re-seeded on every start anyway.
-  - Configuration defaults come from `.env.example`, so it works with no setup, and `backend/.env` can override them.
-- **Types in their own files.** The frontend's API types ([frontend/src/api/types/](frontend/src/api/types/)) mirror the backend's schemas one-to-one, and component prop types live in [frontend/src/components/types/](frontend/src/components/types/), one file per type.
+- **TanStack Query for server data:** caching per filter combination, built-in loading and error states, and one call after "Create All" refreshes the table and the insights. UI state (filters, modal step) stays in plain React state.
+- **The backend does the numbers, the frontend displays them.** Filters, currency conversion and totals are computed by the API; the frontend only formats them and sorts rows. The numbers on screen therefore come from the same tested code as the API, and the totals row always matches the filtered table. The one calculation repeated in the frontend is the budget split's live preview (see [Frontend](#frontend)).
+- **One origin, no CORS.** The browser only talks to the frontend's server, which forwards `/api` to the backend: Vite's proxy in development, nginx in [Docker](#run-with-docker).
+- **Docker Compose for a one-command run**, with zero setup: see [Run with Docker](#run-with-docker).
 
 ## How source data is normalized
 
@@ -426,15 +457,9 @@ The example is shortened to two of the five insights for this range. A range wit
 
 ### `POST /api/plans`
 
-Generates a media plan to preview (see [Media plan](#media-plan)). Nothing is created on the ad platforms.
+Generates a media plan to preview. Nothing is created on the ad platforms.
 
-| Body field | Values | Default |
-|---|---|---|
-| `objective` | `sales`, `leads` | required |
-| `daily_budget` | EUR, more than 0, at most 2 decimals | required |
-| `product_categories` | list of strings, 1–10, each at most 50 characters | required |
-| `country` | 2-letter code (CY, DE, ES, FR, GB, GR, IT, NL, US) | `GR` |
-| `google_share` | whole percent 1–99 for Google; Meta gets the rest | Sales 60, Leads 50 |
+**Body:** `objective`, `daily_budget` and `product_categories` (required), `country` and `google_share` (optional). Their rules and defaults are in [Media plan](#media-plan).
 
 ```
 POST /api/plans
@@ -547,10 +572,10 @@ frontend/src/
 └── test/               # test setup, render helper, data builders
 ```
 
-- **Types mirror the API.** The request and response types in [api/types/](frontend/src/api/types/) match the backend's schemas one-to-one, e.g. `Campaign.conversion_value: number | null`, where `null` means not reported. Each type has its own file, and `index.ts` re-exports them.
+- **Types mirror the API.** The request and response types in [api/types/](frontend/src/api/types/) match the backend's schemas one-to-one, e.g. `Campaign.conversion_value: number | null`, where `null` means not reported. Each type has its own file, and `index.ts` re-exports them; component prop types are in [components/types/](frontend/src/components/types/), also one file each.
 - **One error shape.** The backend reports problems in two shapes: plan rules as `{field, message}`, and FastAPI's own request validation as `{loc, msg}`. [client.ts](frontend/src/api/client.ts) turns both, plus plain messages and an unreachable server, into an `ApiError` with a list of `{field, message}`. The UI can therefore show each error next to its field (e.g. `creative.headlines.0`) without caring where it came from.
 - **Empty filters aren't sent**, so the backend's defaults apply (e.g. the default date range).
-- **The budget split is mirrored in cents.** In the Create Campaigns modal, the Google/Meta amounts update live as the share slider moves. [budget.ts](frontend/src/lib/budget.ts) computes them exactly like the backend: integer cents, Google rounded half up, Meta gets the rest, so 99.99 at 60% → 59.99 + 40.00. Its tests use the same cases as the backend's. The backend still validates the plan again when campaigns are created.
+- **The budget split is mirrored in cents.** In the Create Campaigns modal, the Google/Meta amounts update live as the share slider moves. [budget.ts](frontend/src/lib/budget.ts) computes them exactly like the backend (see [Media plan](#media-plan)), and its tests use the same cases as the backend's. The backend still validates the plan again when campaigns are created.
 
 ### Dashboard
 
@@ -558,7 +583,7 @@ frontend/src/
 - **Results are cached per filter combination** (TanStack Query, with the filters in the query key). Going back to an earlier combination is instant. While a new combination loads, the previous table stays on screen instead of flashing empty.
 - **Sorting happens in the browser, on every column.** It only reorders rows, so the totals don't change. In the Conversion Value column, campaigns with a value are sorted by it, and those without one (Meta leads) always come last in either direction.
 - **Conversion Value column:** the money value when the campaign reports one, otherwise "N conversions" (the brief's rule).
-- **Totals row:** taken from the backend's `totals`: spend, impressions, clicks, CTR (total clicks / total impressions) and the sum of reported values. A tooltip on the value total explains that conversions of campaigns without a value aren't included.
+- **Totals row:** the backend's `totals` (see [How the dashboard numbers are calculated](#how-the-dashboard-numbers-are-calculated)). A tooltip on the value total explains that conversions of campaigns without a value aren't included.
 - **Insights:** a collapsible panel above the table (open by default) lists each insight with its suggestion and reason. Flagged campaigns get a ⚠ marker in the table, whose tooltip names the issues. Insights use the same date range and currency as the table, but always cover all campaigns, whatever platform or type is selected.
 - **Exchange rate notice:** if the backend couldn't load live ECB rates and used its fixed fallback rate, a "fixed FX rate" tag appears next to the table's title.
 
@@ -572,16 +597,14 @@ frontend/src/
    - **"Generate plan"** calls `POST /api/plans`.
 2. **Preview: every field of the plan can be edited.**
    - Objective, daily budget, the split (slider), countries, categories, keywords.
-   - **Headlines:** 3–5, with add and remove buttons, each with a live character counter and limited to 30 characters.
-   - **Descriptions:** exactly 2, with counters, limited to 90 characters.
-   - Meta's primary text.
+   - Headlines (3–5, with add and remove buttons) and the two descriptions, each with a live character counter at its limit, and Meta's primary text.
    - **"Create All"** calls `POST /api/campaigns` with the edited plan.
    - "Back" returns to the inputs with the values kept.
 3. **Result:** each platform's status (`created` / `failed`), campaign ID and name, any error, and the full request body that was built for that platform. The dashboard refreshes automatically (campaigns and insights), so the new campaigns appear with their status and zero metrics.
 
 **Validation errors appear on their field.** If the backend rejects the inputs or an edited plan (422), each error is shown under the field it is about, e.g. an unsupported country, or the third headline. Errors about the plan as a whole appear above the form. The inputs are kept, so the user can correct them and try again.
 
-**Demo: simulate a failure.** The preview has a "Simulate a failure" choice (Google, Meta, Both). It's sent as `?simulate_failure=`, so a failure can be shown live without restarting the server. "Off" leaves it to the server's `SIMULATE_FAILURE` setting.
+**Demo: simulate a failure.** The preview has a "Simulate a failure" choice (Google, Meta, Both), sent as `?simulate_failure=` (see [Campaign creation](#campaign-creation-mocked)). "Off" leaves it to the server's setting.
 
 ## How the dashboard numbers are calculated
 
@@ -656,7 +679,7 @@ The low-value rule points at the campaigns that actually cause the problem, comp
 | Daily budget | EUR, more than 0, at most 2 decimals |
 | Product categories | 1–10, each at most 50 characters; duplicates (ignoring case) removed |
 | Country | Optional, default `GR`. Supported: CY, DE, ES, FR, GB, GR, IT, NL, US |
-| Google share | Optional, **1–99%** of the daily budget for Google; Meta gets the rest |
+| Google share (`google_share`) | Optional, whole percent **1–99** of the daily budget for Google; Meta gets the rest. Default below. |
 
 **Budget split.** The user can adjust the split before creating. Without a choice, the default is **Sales 60/40** (Google/Meta) and **Leads 50/50**:
 - Sales leans to Google because Performance Max captures existing purchase intent.
@@ -797,6 +820,6 @@ I used **Claude Code** (Anthropic's coding assistant) throughout, as a pair prog
   - **one file per type** on the frontend
   - **the HTTP schemas split per endpoint**
 - **Plans, then small commits.** For every phase it wrote a plan that I reviewed and changed before approving. Each plan was implemented in small parts, and I stopped after each part to review the diff and commit it myself, so the history reflects reviewed steps.
-- **Checking its work.** It profiled the data files before any code was written, which found the problems listed in [Data problems found](#data-problems-found). It also verified numbers against the source files, ran end-to-end checks against the running app, and reviewed the code for bugs, which led to the four fixes in the final commits. It also made mistakes, for example a GitHub Action version tag that doesn't exist; CI caught it and we fixed it.
+- **Checking its work.** It profiled the data files before any code was written, which found the problems listed in [Data problems found](#data-problems-found). It also verified numbers against the source files, ran end-to-end checks against the running app, and reviewed the code for bugs, which led to four fixes. It also made mistakes, for example a GitHub Action version tag that doesn't exist; CI caught it and we fixed it.
 
 I can explain and change any part of the code.
