@@ -32,6 +32,9 @@ MAPPERS: dict[Platform, Callable[[MediaPlan], dict[str, Any]]] = {
 
 logger = logging.getLogger(__name__)
 
+# Shown to the user for failures that aren't the platform's answer (i.e. bugs).
+UNEXPECTED_ERROR = "Unexpected error while creating the campaign"
+
 
 class PlatformError(RuntimeError):
     """The ad platform rejected or failed the request."""
@@ -80,15 +83,22 @@ def _create_on(
     name = campaign_name(plan)
     body: dict[str, Any] | None = None
     error: str | None = None
+    label = PLATFORM_LABELS[platform]
     try:
         body = MAPPERS[platform](plan)
         campaign_id = _submit(platform, body, fail_on)
         status: CreationStatus = "created"
-    except Exception as exc:  # any failure on one platform must not block the other
-        logger.warning("%s campaign creation failed: %s", PLATFORM_LABELS[platform], exc)
+    except PlatformError as exc:  # the platform said no: its message is meant for the user
+        logger.warning("%s campaign creation failed: %s", label, exc)
         campaign_id = f"failed-{platform}-{_short_id()}"
         status = "failed"
         error = str(exc)
+    except Exception:  # a bug: details go to the log only, never to the client
+        logger.exception("%s campaign creation failed unexpectedly", label)
+        campaign_id = f"failed-{platform}-{_short_id()}"
+        status = "failed"
+        error = UNEXPECTED_ERROR
+    # Either way one platform failing must not block the other.
 
     # Stored either way, so the dashboard shows the campaign and its status.
     repository.add_all([_new_campaign_row(platform, plan, campaign_id, name, status, today)])

@@ -84,7 +84,9 @@ def test_both_platforms_can_fail(repository):
     assert {row.status for row in stored(repository).values()} == {"failed"}
 
 
-def test_an_unexpected_error_on_one_platform_is_isolated(repository, monkeypatch):
+def test_an_unexpected_error_on_one_platform_is_isolated_and_not_shown(
+    repository, monkeypatch, caplog
+):
     def broken_mapper(plan):
         raise ValueError("mapper bug")
 
@@ -93,8 +95,14 @@ def test_an_unexpected_error_on_one_platform_is_isolated(repository, monkeypatch
     result = create_campaigns(media_plan(), repository, NONE, TODAY)
 
     assert result.google.status == "created"
-    assert (result.meta.status, result.meta.error) == ("failed", "mapper bug")
+    # The user gets a generic message; the details are only in the server log.
+    assert (result.meta.status, result.meta.error) == (
+        "failed",
+        "Unexpected error while creating the campaign",
+    )
     assert result.meta.request_body is None
+    assert "Meta campaign creation failed unexpectedly" in caplog.text
+    assert "ValueError: mapper bug" in caplog.text  # with the traceback
 
 
 def test_request_bodies_are_logged(repository, caplog):
