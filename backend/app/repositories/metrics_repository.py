@@ -18,8 +18,13 @@ class MetricsRepository:
 
     def add_all(self, rows: list[UnifiedRow]) -> None:
         # UnifiedRow fields and table columns have the same names.
-        self._session.add_all(CampaignDailyMetric(**asdict(row)) for row in rows)
-        self._session.commit()
+        try:
+            self._session.add_all(CampaignDailyMetric(**asdict(row)) for row in rows)
+            self._session.commit()
+        except Exception:
+            # Undo the failed transaction so the session can still be used afterwards.
+            self._session.rollback()
+            raise
 
     def fetch_rows_between(self, start: date, end: date) -> list[UnifiedRow]:
         """Every daily row with start <= date <= end (both inclusive)."""

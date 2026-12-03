@@ -126,3 +126,28 @@ def test_request_bodies_are_logged(repository, caplog):
 )
 def test_failure_targets(setting, expected):
     assert failure_targets(setting) == expected
+
+
+class FailingForGoogle:
+    """A repository whose save fails for Google's campaign only."""
+
+    def __init__(self, inner):
+        self.inner = inner
+
+    def add_all(self, rows):
+        if rows[0].platform == "google":
+            raise RuntimeError("database is locked")
+        self.inner.add_all(rows)
+
+
+def test_a_database_error_on_one_platform_does_not_block_the_other(repository, caplog):
+    result = create_campaigns(media_plan(), FailingForGoogle(repository), NONE, TODAY)
+
+    assert (result.google.status, result.google.error) == ("failed", "Could not save the campaign")
+    assert result.google.campaign_id.startswith("google-")  # it was submitted, then not saved
+    assert result.google.request_body is not None
+    assert result.meta.status == "created"
+    assert set(stored(repository)) == {"meta"}  # Meta was still created and stored
+    assert "Google campaign google-" in caplog.text
+    assert "could not be saved" in caplog.text
+    assert "RuntimeError: database is locked" in caplog.text

@@ -1,6 +1,7 @@
 from datetime import date
 
 import pytest
+from sqlalchemy.exc import IntegrityError
 
 from app.repositories.db import create_db_engine, create_session_factory, reset_database
 from app.repositories.metrics_repository import MetricsRepository
@@ -52,3 +53,13 @@ def test_rows_come_back_as_unified_rows_with_null_value_kept(repository):
     repository.add_all([original])
 
     assert repository.fetch_rows_between(D23, D23) == [original]
+
+
+def test_the_repository_still_works_after_a_failed_save(repository):
+    repository.add_all([unified_row(date=D23)])
+
+    with pytest.raises(IntegrityError):
+        repository.add_all([unified_row(date=D23)])  # same campaign and day: duplicate key
+
+    repository.add_all([unified_row(date=D24)])  # the failed transaction was rolled back
+    assert [row.date for row in repository.fetch_rows_between(D22, D26)] == [D23, D24]

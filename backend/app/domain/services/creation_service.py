@@ -34,6 +34,7 @@ logger = logging.getLogger(__name__)
 
 # Shown to the user for failures that aren't the platform's answer (i.e. bugs).
 UNEXPECTED_ERROR = "Unexpected error while creating the campaign"
+SAVE_ERROR = "Could not save the campaign"
 
 
 class PlatformError(RuntimeError):
@@ -101,7 +102,12 @@ def _create_on(
     # Either way one platform failing must not block the other.
 
     # Stored either way, so the dashboard shows the campaign and its status.
-    repository.add_all([_new_campaign_row(platform, plan, campaign_id, name, status, today)])
+    try:
+        repository.add_all([_new_campaign_row(platform, plan, campaign_id, name, status, today)])
+    except Exception:  # a database error must not block the other platform either
+        logger.exception("%s campaign %s could not be saved", label, campaign_id)
+        status = "failed"
+        error = SAVE_ERROR
     return PlatformResult(
         platform=platform,
         status=status,

@@ -727,13 +727,14 @@ The brief asks for a Performance Max campaign on Google, so every created Google
 
 As a consequence, the dashboard's "Campaign type = Leads" filter shows Meta campaigns only; the Google half of a leads plan is listed under `pmax`. The same is true for the imported Google campaigns, which are only ever `pmax` or `search`.
 
-**One platform failing never blocks the other.** Any error on one platform (a rejected request, or even a bug in its mapper) is caught for that platform only:
+**One platform failing never blocks the other.** Any error on one platform (a rejected request, a bug in its mapper, or even a database error while saving it) is caught for that platform only:
 - its campaign is stored with status **`failed`** and a local ID (`failed-google-…`)
 - the other platform carries on
 
 **What the user sees depends on the kind of error:**
 - **The platform's own answer** (e.g. "Simulated Meta failure") is shown as is, and logged.
 - **An unexpected error** (a bug, e.g. in a mapper) is shown only as "Unexpected error while creating the campaign". The details and the stack trace are written to the server log, never sent to the browser.
+- **A database error while saving** marks that platform `failed` with "Could not save the campaign", and is logged in full. The other platform is still created and saved. The repository rolls back the failed save, so the database session stays usable for the next platform.
 
 Created campaigns live in the database until the next restart, which re-seeds from the data files.
 
