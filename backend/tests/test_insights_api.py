@@ -83,9 +83,9 @@ def test_range_without_data_has_no_insights(client):
     assert get_insights(client, start="2026-12-01", end="2026-12-02")["insights"] == []
 
 
-def test_default_range_is_the_last_seven_days_up_to_today(client):
+def test_default_range_is_the_last_seven_days_with_data(client):
     body = get_insights(client)
-    assert (body["start"], body["end"]) == ("2026-11-26", "2026-12-02")
+    assert (body["start"], body["end"]) == ("2026-11-23", "2026-11-29")
 
 
 @pytest.mark.parametrize(

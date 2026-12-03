@@ -48,6 +48,22 @@ def test_fetch_latest_per_campaign_returns_each_campaigns_last_day(repository):
     assert latest[("meta", "g1")].date == D22
 
 
+def test_last_delivery_date_skips_days_without_impressions_or_spend(repository):
+    repository.add_all(
+        [
+            unified_row(campaign_id="g1", date=D23),
+            unified_row(campaign_id="g1", date=D24, impressions=0, spend=5),  # spend only
+            unified_row(campaign_id="g2", date=D26, impressions=0, spend=0),  # e.g. just created
+        ]
+    )
+
+    assert repository.fetch_last_delivery_date() == D24
+
+
+def test_last_delivery_date_is_none_without_data(repository):
+    assert repository.fetch_last_delivery_date() is None
+
+
 def test_rows_come_back_as_unified_rows_with_null_value_kept(repository):
     original = unified_row(conversion_value=None)
     repository.add_all([original])

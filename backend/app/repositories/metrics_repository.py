@@ -39,6 +39,13 @@ class MetricsRepository:
         )
         return [_to_unified_row(row) for row in self._session.scalars(query)]
 
+    def fetch_last_delivery_date(self) -> date | None:
+        """The latest date with any impressions or spend; None when there is none."""
+        query = select(func.max(CampaignDailyMetric.date)).where(
+            (CampaignDailyMetric.impressions > 0) | (CampaignDailyMetric.spend > 0)
+        )
+        return self._session.scalar(query)
+
     def fetch_latest_per_campaign(self) -> list[UnifiedRow]:
         """One row per campaign: the row with the campaign's latest date."""
         latest = (

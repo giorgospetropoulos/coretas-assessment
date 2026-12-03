@@ -31,7 +31,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         report = seed(settings.data_dir, MetricsRepository(session))
 
     today = date.today()
-    # Rates from the first day of data up to today (the default dashboard range ends today).
+    # Rates from the first day of data up to today, so any range a user picks is covered.
     app.state.fx = load_fx_service(
         app.state.rate_source,
         start=min(report.first_date or today, today),

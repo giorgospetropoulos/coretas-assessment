@@ -32,7 +32,7 @@ cd frontend && npm install && npm run dev
 
 Open **http://localhost:5173**. Details are in [Setup and run](#setup-and-run).
 
-**Seeing the data:** the provided data covers 2026‑11‑16 to 2026‑11‑29, while the dashboard's default range is the last 7 days up to today. Pick that period (or 23–29 Nov, the last 7 days of data) in the date range to see all of it.
+**Seeing the data:** the provided data covers 2026‑11‑16 to 2026‑11‑29. The dashboard opens on the last 7 days of data (23–29 Nov); pick another range to see the rest.
 
 ## Project structure
 
@@ -146,7 +146,7 @@ browser ──► :8080  frontend (nginx)
 - **Ports:** if 8080 or 8000 are taken (e.g. by the local dev backend on 8000), choose others: `APP_PORT=8090 API_PORT=8091 docker compose up --build`.
 - **After code changes,** rebuild with `--build`. Created campaigns are lost when the backend container restarts, as in local development, because the database is re-seeded.
 - **Exchange rates** need internet access from the container. Without it, the backend uses `FX_FALLBACK_USD_EUR` and the dashboard shows a "fixed FX rate" tag.
-- **"Today"** (the default date range) is the container's date, which is UTC.
+- **"Today"** (the date of created campaigns) is the container's date, which is UTC.
 - **Troubleshooting:** Compose builds images with Docker's `buildx` plugin. If `docker compose up --build` fails with `fork/exec …/docker-buildx: no such file or directory`, the plugin is missing or a leftover link points to an old Docker Desktop install. Reinstall it (e.g. `docker-buildx-plugin`), or remove the broken link from `/usr/local/lib/docker/cli-plugins/`.
 
 ### Images
@@ -283,7 +283,7 @@ The primary key `(platform, campaign_id, date)` makes a duplicate day for the sa
   - **Rounding:** a conversion rounds once, to whole cents (half up), so money stays an integer.
   - **Offline:** if the rates can't be fetched at startup, the app still starts. It uses the fixed `FX_FALLBACK_USD_EUR` for every day and logs a warning saying so.
   - **HTTP lives in its own layer:** [frankfurter_client.py](backend/app/integrations/frankfurter_client.py) in `integrations/`. Tests replace it with a fake and never reach the internet.
-- **The default dashboard range is the last 7 days up to today**, not the last 7 days of data. The provided data ends on 2026‑11‑29, so the default view shows fewer days of data, or none, depending on when the app is run. Any range can be selected with `start` and `end`.
+- **The default dashboard range is the last 7 days of data**, as the brief asks, not the last 7 days up to today. The end date is not hardcoded: on each request the backend asks the database for the latest day on which any campaign had impressions or spend, and the range is the 7 days ending on it (23–29 Nov for the provided data). Campaigns created from a media plan are dated today with zero metrics, so they don't move the range; they are still listed, since the dashboard lists every campaign. With an empty database the range ends today. Any range can be selected with `start` and `end`.
 - **The report currency is chosen per request** (`EUR` or `USD`, defaulting to `DEFAULT_CURRENCY`). Every amount in the response is in that currency, so sorting and totals compare like with like.
 - **Money crosses the API as decimal amounts.** Cents are converted to and from 2-decimal numbers only in the HTTP request and response models ([app/http/schemas/](backend/app/http/schemas/), one module per endpoint group, with the shared `Money` type in [money.py](backend/app/http/schemas/money.py)), as the brief defines spend.
 - **Frontend: React + TypeScript with antd.** antd provides what the dashboard needs out of the box:
@@ -333,7 +333,7 @@ Every campaign with its metrics summed over a date range, plus a totals row.
 | Query parameter | Values | Default |
 |---|---|---|
 | `start` | date, `YYYY-MM-DD` | 6 days before `end` |
-| `end` | date, `YYYY-MM-DD` | today |
+| `end` | date, `YYYY-MM-DD` | the last day with data (impressions or spend) |
 | `currency` | `EUR`, `USD` | `DEFAULT_CURRENCY` |
 | `platform` | `google`, `meta` | all |
 | `campaign_type` | `pmax`, `search`, `sales`, `leads` | all |
@@ -554,7 +554,7 @@ frontend/src/
 
 ### Dashboard
 
-- **Filters are sent to the backend.** The date range, currency, platform and campaign type become query parameters of `GET /api/campaigns`, so the backend filters, converts the currency per day, and computes the totals for exactly the campaigns shown. With nothing selected, the backend's defaults apply (the last 7 days up to today, `DEFAULT_CURRENCY`), and the filters show the range and currency it used. Clearing the date range goes back to the default.
+- **Filters are sent to the backend.** The date range, currency, platform and campaign type become query parameters of `GET /api/campaigns`, so the backend filters, converts the currency per day, and computes the totals for exactly the campaigns shown. With nothing selected, the backend's defaults apply (the last 7 days of data, `DEFAULT_CURRENCY`), and the filters show the range and currency it used. Clearing the date range goes back to the default.
 - **Results are cached per filter combination** (TanStack Query, with the filters in the query key). Going back to an earlier combination is instant. While a new combination loads, the previous table stays on screen instead of flashing empty.
 - **Sorting happens in the browser, on every column.** It only reorders rows, so the totals don't change. In the Conversion Value column, campaigns with a value are sorted by it, and those without one (Meta leads) always come last in either direction.
 - **Conversion Value column:** the money value when the campaign reports one, otherwise "N conversions" (the brief's rule).

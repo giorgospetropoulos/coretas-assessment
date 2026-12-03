@@ -152,5 +152,5 @@ def test_campaigns_are_sorted_by_platform_then_name(fx):
     assert [c.campaign_id for c in report(rows, [], fx).campaigns] == ["3", "2", "1"]
 
 
-def test_default_date_range_is_the_last_seven_days_including_today():
+def test_default_date_range_is_the_seven_days_ending_on_the_given_day():
     assert default_date_range(date(2026, 12, 2)) == (date(2026, 11, 26), date(2026, 12, 2))

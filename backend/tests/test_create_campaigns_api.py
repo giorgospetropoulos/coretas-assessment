@@ -54,7 +54,7 @@ def test_create_all_creates_both_campaigns(client):
 def test_created_campaigns_appear_in_the_dashboard_with_zero_metrics(client):
     body = client.post("/api/campaigns", json=generated_plan(client)).json()
 
-    campaigns = dashboard(client)  # default range ends today, the creation date
+    campaigns = dashboard(client)  # every campaign is listed, whatever the range
     google, meta = campaigns[body["google"]["campaign_id"]], campaigns[body["meta"]["campaign_id"]]
 
     assert len(campaigns) == 22  # 20 seeded + 2 created
@@ -64,6 +64,14 @@ def test_created_campaigns_appear_in_the_dashboard_with_zero_metrics(client):
         assert (campaign["spend"], campaign["impressions"], campaign["clicks"]) == (0, 0, 0)
         assert campaign["ctr"] == 0
         assert campaign["conversion_value"] is None
+
+
+def test_created_campaigns_do_not_move_the_default_range(client):
+    client.post("/api/campaigns", json=generated_plan(client))  # rows dated today, no metrics
+
+    report = client.get("/api/campaigns").json()
+
+    assert (report["start"], report["end"]) == ("2026-11-23", "2026-11-29")
 
 
 def test_simulated_meta_failure_does_not_block_google(client):

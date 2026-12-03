@@ -57,9 +57,18 @@ class CampaignReport:
     totals: ReportTotals
 
 
-def default_date_range(today: date) -> tuple[date, date]:
-    """The last 7 days, today included."""
-    return today - timedelta(days=DEFAULT_RANGE_DAYS - 1), today
+def default_date_range(end: date) -> tuple[date, date]:
+    """The 7 days ending on `end`, `end` included."""
+    return end - timedelta(days=DEFAULT_RANGE_DAYS - 1), end
+
+
+def last_data_date(repository: MetricsRepository, fallback: date) -> date:
+    """The last day with data: the latest day any campaign had impressions or spend.
+
+    Campaigns created from a media plan have zero metrics, so they don't move it. With no
+    data at all, `fallback` (today) is used.
+    """
+    return repository.fetch_last_delivery_date() or fallback
 
 
 def load_campaign_report(

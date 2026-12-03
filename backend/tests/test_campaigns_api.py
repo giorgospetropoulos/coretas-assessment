@@ -87,9 +87,10 @@ def test_filters_meta_leads(client):
     assert report["totals"]["conversion_value"] == 0
 
 
-def test_default_range_is_the_last_seven_days_up_to_today(client):
+def test_default_range_is_the_last_seven_days_with_data(client):
+    # "today" is 2026-12-02; the data files end on 2026-11-29
     report = get_report(client)
-    assert (report["start"], report["end"]) == ("2026-11-26", "2026-12-02")
+    assert (report["start"], report["end"]) == ("2026-11-23", "2026-11-29")
 
 
 def test_end_only_gives_the_seven_days_before_it(client):
