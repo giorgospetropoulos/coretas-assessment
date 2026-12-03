@@ -197,6 +197,19 @@ The seed tests ([tests/test_seed.py](backend/tests/test_seed.py)) load the **rea
 - Meta spend equal to the CSV's own Total row (14,120.19)
 - spot checks on the paused campaign, a leads campaign and the USD campaigns
 
+## Continuous integration
+
+[.github/workflows/ci.yml](.github/workflows/ci.yml) runs on **every push and pull request**, as two parallel jobs on GitHub Actions:
+
+| Job | Steps |
+|---|---|
+| **Backend** | `uv sync --frozen`, `ruff check`, `ruff format --check`, `pytest` |
+| **Frontend** | `npm ci`, `npm run lint` (oxlint), `npm run build` (TypeScript type check and production build), `npm test` |
+
+- **Same versions as local development:** dependencies come from the lock files (`uv.lock`, `package-lock.json`), uv is pinned to the same version, Python from `backend/.python-version`, and Node from `frontend/.nvmrc`. A run that passes locally passes in CI.
+- **Results** appear in the repository's **Actions** tab and as ✓ / ✗ next to each commit and pull request.
+- **One run per branch:** a newer push cancels a run still going for an older one. The workflow only needs read access to the repository.
+
 ## Environment variables
 
 All variables live in `backend/.env`; copy [backend/.env.example](backend/.env.example). **Every variable is required.** The app refuses to start, and names the missing ones, rather than guessing defaults. **Relative paths are resolved from the `backend/` folder**, so commands work no matter which folder they are started from.
