@@ -10,7 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import field_validator
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -30,7 +30,8 @@ class Settings(BaseSettings):
     data_dir: Path
     default_currency: Currency
     fx_api_url: str
-    fx_fallback_usd_eur: Decimal
+    # Divides EUR amounts when reporting in USD: 0 or less would break every conversion.
+    fx_fallback_usd_eur: Decimal = Field(gt=0)
     simulate_failure: FailureTarget
     log_level: str
 

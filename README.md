@@ -223,7 +223,7 @@ All variables live in `backend/.env`; copy [backend/.env.example](backend/.env.e
 | `DATA_DIR` | `../data` | Folder holding the two provided data files |
 | `DEFAULT_CURRENCY` | `EUR` | Currency the dashboard reports in when a request doesn't specify one (`EUR` or `USD`) |
 | `FX_API_URL` | `https://api.frankfurter.dev/v1` | [Frankfurter](https://frankfurter.dev) API: European Central Bank reference rates, no API key |
-| `FX_FALLBACK_USD_EUR` | `0.91` | USD→EUR rate used when the ECB rates can't be fetched at startup |
+| `FX_FALLBACK_USD_EUR` | `0.91` | USD→EUR rate used when the ECB rates can't be fetched at startup. Must be greater than 0; the app won't start otherwise. |
 | `SIMULATE_FAILURE` | `none` | Simulate a failed campaign creation: `none`, `google`, `meta` or `both` |
 | `LOG_LEVEL` | `INFO` | Python logging level |
 
