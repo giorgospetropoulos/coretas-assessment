@@ -24,7 +24,8 @@ jobs:
         working-directory: backend
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      # setup-uv publishes no floating major tag (no `v10`), so pin the exact release.
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.13.12" # same uv as local development
           working-directory: backend # finds uv.lock and .python-version (3.11) there
