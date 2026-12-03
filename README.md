@@ -121,6 +121,15 @@ If a data file is missing, startup stops with an error naming the path. Restarti
   - It runs `uvicorn` on port 8000 as a **non-root user**. The SQLite file is created inside the container, in `/app/var`, and re-seeded on every start, so no volume is needed.
   - Settings come from the environment, like local development (see [Environment variables](#environment-variables)). Inside the container, `DATA_DIR=/app/data` and `DATABASE_PATH=/app/var/coretas.db`.
 
+- **Frontend** ([frontend/Dockerfile](frontend/Dockerfile)), built in two stages:
+  1. `node:26.14.0-slim` installs the locked packages (`npm ci`) and runs `npm run build`, which includes the TypeScript type check. It uses the glibc-based slim image, not alpine, because Vite, Rolldown and oxlint ship native binaries.
+  2. `nginx:1.30.8-alpine` serves the built files. There is no Node in the final image (about 70 MB).
+
+  [frontend/nginx.conf](frontend/nginx.conf):
+  - **Proxies `/api/` to the backend container**, the production counterpart of Vite's dev proxy: the browser sees one origin, so the backend needs no CORS. nginx looks the backend up through Docker's DNS when a request arrives, so it starts even before the backend is ready and follows it if it restarts.
+  - **Caches `/assets/` for a year.** Vite puts a content hash in their file names, so a new build gets new names.
+  - **Serves `index.html` for any other path** (single-page app).
+
 [.dockerignore](.dockerignore) keeps local artefacts (`node_modules`, `.venv`, `dist`, caches, `*.db`, `.env`) out of the images.
 
 ## Tests and lint
@@ -231,7 +240,7 @@ The primary key `(platform, campaign_id, date)` makes a duplicate day for the sa
   - a modal with steps, forms with validation and character counters
   - a date range picker, slider and tags
 
-  That keeps the frontend code about the app, not about building widgets. The trade-off is a larger bundle (about 170 kB gzipped), which is fine for an internal dashboard.
+  That keeps the frontend code about the app, not about building widgets. The trade-off is a larger bundle (about 390 kB gzipped, mostly antd), which is fine for an internal dashboard. With more time, the Create Campaigns modal could be loaded on demand to shrink the first load.
 - **TanStack Query for server data.** Results are cached per filter combination (the filters are part of the query key). Loading and error states come built in, and one call after "Create All" refreshes the table and the insights. UI state (filters, modal step) stays in plain React state.
 - **The backend does the numbers, the frontend displays them.** Filters, currency conversion and totals are computed by the API; the frontend only formats them and sorts rows. The numbers on screen therefore come from the same tested code as the API, and the totals row always matches the filtered table. The one calculation repeated in the frontend is the budget split's live preview, which mirrors the backend in integer cents and is validated by the backend again on create.
 - **The Vite dev server proxies `/api` to the backend**, so the browser sees a single origin and the backend needs no CORS configuration. In production, the same would be done by serving both behind one host (reverse proxy).
